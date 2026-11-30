@@ -30,27 +30,20 @@
     "winner": null
   },
   "freeDrawings": [],
-  "raffles": [
+  "raffles": [],
+  "previews": [
+    {
+      "id": "home-sweet-stock-up",
+      "title": "Home Sweet Stock-Up",
+      "status": "upcoming",
+      "drawAt": "2026-12-07T15:30:00-06:00",
+      "timeZone": "America/Chicago"
+    },
     {
       "id": "fresh-start-stock-up",
       "title": "Fresh Start Stock-Up",
-      "drawAt": "2026-12-07T15:30:00-06:00",
-      "timeZone": "America/Chicago",
-      "entryUrl": "https://form.jotform.com/263333949613059",
-      "packages": [
-        {
-          "entries": 1,
-          "price": 3
-        },
-        {
-          "entries": 2,
-          "price": 5
-        }
-      ],
-      "winner": null
-    }
-  ],
-  "previews": [
+      "status": "postponed"
+    },
     {
       "id": "mcdonalds-meal-break",
       "title": "McDonald’s Meal Break",
