@@ -2,8 +2,11 @@
   const builder = document.getElementById('build-your-own');
   if (!builder) return;
 
+  const employeeOffer = new URLSearchParams(window.location.search).get('offer') === 'tsr';
   const saleStarts = Date.parse('2026-11-30T00:00:00-06:00');
-  const saleEnds = Date.parse('2026-12-01T00:00:00-06:00');
+  const saleEnds = Date.parse(employeeOffer ? '2026-12-07T00:00:00-06:00' : '2026-12-01T00:00:00-06:00');
+  const offerName = employeeOffer ? 'TSR employee offer' : 'Cyber Monday';
+  const offerDeadline = employeeOffer ? 'December 6, 2026 at 11:59 pm Central' : 'November 30, 2026 at 11:59 pm Central';
   const orderForm = 'https://form.jotform.com/263188443651058';
   const summary = document.getElementById('scene-selection-summary');
   const status = document.getElementById('scene-selection-status');
@@ -14,6 +17,19 @@
   const selectedScenes = new Set();
   const scenes = [];
   let saleIsActive = false;
+
+  const deluxeRequests = Array.from(document.querySelectorAll(`a[href^="${orderForm}"]`))
+    .filter(link => new URL(link.href).searchParams.get('q5_radio3')?.startsWith('12-Day Deluxe'))
+    .map(link => ({ link, href: link.getAttribute('href'), text: link.textContent }));
+  const deluxePrice = document.querySelector('#deluxe-elf-kit .offer-price');
+  const regularDeluxePrice = deluxePrice.textContent;
+
+  if (employeeOffer) {
+    document.querySelector('.scene-deal-banner strong').textContent = 'TSR employee offer · 3 scenes for $12 or 5 for $20 · through Sunday, December 6';
+    builder.querySelector('.scene-deal-copy').textContent = 'TSR employee offer · Pick 3 scenes for $12 or 5 scenes for $20.';
+    document.getElementById('scene-offer-instructions').textContent = `Choose your kit size, then add your favorite scenes below. TSR employee requests close ${offerDeadline}. Need a larger kit? Ask for a quote in your order Notes.`;
+    document.querySelector('.scene-bundle-options legend').textContent = 'Choose your TSR employee scene kit';
+  }
 
   document.querySelectorAll('.photo-card').forEach(card => {
     const title = card.querySelector('h3').textContent.trim();
@@ -80,12 +96,12 @@
     if (!saleIsActive || !exactCount) return;
 
     const notes = [
-      'Build Your Own Elf Scene Kit - Cyber Monday request',
+      `Build Your Own Elf Scene Kit - ${offerName} request`,
       `Bundle quantity 1. ${bundleSize} distinct scenes for $${price} total before fulfillment and applicable tax.`,
       ...selected.map((scene, index) => `${index + 1}. ${scene.title}`),
-      'Cyber Monday requests close November 30, 2026 at 11:59 pm Central.',
+      `${offerName} requests close ${offerDeadline}.`,
       'Liberty pickup by arrangement. Local delivery $10 or shipping $10.',
-      'Please confirm stock, included pieces, timing, and full total before payment.'
+      'Please confirm employee eligibility when applicable, stock, included pieces, timing, and full total before payment.'
     ].join('\n');
     const url = new URL(orderForm);
     url.searchParams.set('q5_radio3', 'Individual craft or custom gift');
@@ -104,6 +120,31 @@
     document.querySelectorAll('[data-cyber-fallback]').forEach(element => {
       element.hidden = saleIsActive;
     });
+    document.querySelectorAll('[data-tsr-active]').forEach(element => {
+      element.hidden = !employeeOffer || !saleIsActive;
+    });
+    if (employeeOffer) {
+      deluxePrice.textContent = saleIsActive ? '$36' : regularDeluxePrice;
+      deluxeRequests.forEach(request => {
+        request.link.setAttribute('href', request.href);
+        request.link.textContent = request.text;
+        if (!saleIsActive) return;
+        const url = new URL(request.href);
+        const originalNotes = url.searchParams.get('q8_textarea6');
+        const notes = [
+          originalNotes,
+          'TSR employee Deluxe Elf Advent & Scene Kit request',
+          'Bundle quantity 1. Regular Deluxe price $45, less 20% employee discount, item subtotal $36 before fulfillment and applicable tax.',
+          `TSR employee offer requests close ${offerDeadline}.`,
+          'Scene bundles use their displayed $12 or $20 price. Local delivery $10 or shipping $10.',
+          'Please confirm employee eligibility, stock, timing, and full total before payment.'
+        ].filter(Boolean).join('\n');
+        url.searchParams.set('q6_number4', '1');
+        url.searchParams.set('q8_textarea6', notes);
+        request.link.href = url.toString();
+        request.link.textContent = request.text.replace('$45', '$36');
+      });
+    }
     summary.hidden = !saleIsActive;
     scenes.forEach(scene => { scene.label.hidden = !saleIsActive; });
     updateSelection();
@@ -118,6 +159,11 @@
     updatePromotion();
     if (requestLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
   });
+  deluxeRequests.forEach(request => request.link.addEventListener('click', event => {
+    const employeeOfferWasActive = employeeOffer && saleIsActive;
+    updatePromotion();
+    if (employeeOfferWasActive && !saleIsActive) event.preventDefault();
+  }));
 
   const header = document.querySelector('header');
   function updateSummaryPosition() {
