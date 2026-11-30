@@ -5,8 +5,11 @@
   const employeeOffer = new URLSearchParams(window.location.search).get('offer') === 'tsr';
   const saleStarts = Date.parse('2026-11-30T00:00:00-06:00');
   const saleEnds = Date.parse(employeeOffer ? '2026-12-07T00:00:00-06:00' : '2026-12-01T00:00:00-06:00');
+  const deluxeSaleEnds = Date.parse(employeeOffer ? '2026-12-07T00:00:00-06:00' : '2026-12-04T00:00:00-06:00');
   const offerName = employeeOffer ? 'TSR employee offer' : 'Cyber Monday';
   const offerDeadline = employeeOffer ? 'December 6, 2026 at 11:59 pm Central' : 'November 30, 2026 at 11:59 pm Central';
+  const deluxeOfferName = employeeOffer ? offerName : 'Holiday Deluxe offer';
+  const deluxeDeadline = employeeOffer ? offerDeadline : 'December 3, 2026 at 11:59 pm Central';
   const orderForm = 'https://form.jotform.com/263188443651058';
   const summary = document.getElementById('scene-selection-summary');
   const status = document.getElementById('scene-selection-status');
@@ -17,6 +20,7 @@
   const selectedScenes = new Set();
   const scenes = [];
   let saleIsActive = false;
+  let deluxeSaleIsActive = false;
 
   const deluxeRequests = Array.from(document.querySelectorAll(`a[href^="${orderForm}"]`))
     .filter(link => new URL(link.href).searchParams.get('q5_radio3')?.startsWith('12-Day Deluxe'))
@@ -118,6 +122,10 @@
   function updatePromotion() {
     const now = Date.now();
     saleIsActive = now >= saleStarts && now < saleEnds;
+    deluxeSaleIsActive = now >= saleStarts && now < deluxeSaleEnds;
+    document.querySelectorAll('[data-deluxe-active]').forEach(element => {
+      element.hidden = !deluxeSaleIsActive;
+    });
     document.querySelectorAll('[data-cyber-active]').forEach(element => {
       element.hidden = !saleIsActive;
     });
@@ -127,22 +135,22 @@
     document.querySelectorAll('[data-tsr-active]').forEach(element => {
       element.hidden = !employeeOffer || !saleIsActive;
     });
-    deluxePrices.forEach(price => { price.element.textContent = saleIsActive ? '$36' : price.regularText; });
-    document.querySelectorAll('[data-deluxe-regular]').forEach(element => { element.hidden = !saleIsActive; });
-    deluxeOfferLabel.textContent = saleIsActive ? `${offerName} · Save $9 on the Deluxe kit` : regularOfferLabel;
-    deluxeOfferDeadline.textContent = saleIsActive ? `Deluxe offer requests close ${offerDeadline}. Confirmed total includes any fulfillment charge and applicable tax.` : regularOfferDeadline;
+    deluxePrices.forEach(price => { price.element.textContent = deluxeSaleIsActive ? '$36' : price.regularText; });
+    document.querySelectorAll('[data-deluxe-regular]').forEach(element => { element.hidden = !deluxeSaleIsActive; });
+    deluxeOfferLabel.textContent = deluxeSaleIsActive ? `${deluxeOfferName} · Save $9 on the Deluxe kit` : regularOfferLabel;
+    deluxeOfferDeadline.textContent = deluxeSaleIsActive ? `Deluxe offer requests close ${deluxeDeadline}. Confirmed total includes any fulfillment charge and applicable tax.` : regularOfferDeadline;
     deluxeRequests.forEach(request => {
       request.link.setAttribute('href', request.href);
       request.link.textContent = request.text;
-      if (!saleIsActive) return;
+      if (!deluxeSaleIsActive) return;
       const url = new URL(request.href);
       const originalNotes = url.searchParams.get('q8_textarea6');
-      const discount = employeeOffer ? 'Regular Deluxe price $45, less 20% employee discount, item subtotal $36' : 'Regular Deluxe price $45. Cyber Monday item subtotal $36';
+      const discount = employeeOffer ? 'Regular Deluxe price $45, less 20% employee discount, item subtotal $36' : 'Regular Deluxe price $45. Holiday Deluxe item subtotal $36';
       const notes = [
         originalNotes,
-        `12-Day Deluxe Elf Adventures & Accessories - ${offerName} request`,
+        `12-Day Deluxe Elf Adventures & Accessories - ${deluxeOfferName} request`,
         `Bundle quantity 1. ${discount} before fulfillment and applicable tax.`,
-        `${offerName} requests close ${offerDeadline}.`,
+        `${deluxeOfferName} requests close ${deluxeDeadline}.`,
         'Local delivery $10 or shipping $10.',
         'Please confirm employee eligibility when applicable, stock, timing, and full total before payment.'
       ].filter(Boolean).join('\n');
@@ -166,9 +174,9 @@
     if (requestLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
   });
   deluxeRequests.forEach(request => request.link.addEventListener('click', event => {
-    const offerWasActive = saleIsActive;
+    const offerWasActive = deluxeSaleIsActive;
     updatePromotion();
-    if (offerWasActive && !saleIsActive) event.preventDefault();
+    if (offerWasActive && !deluxeSaleIsActive) event.preventDefault();
   }));
 
   const header = document.querySelector('header');
