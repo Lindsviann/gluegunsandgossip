@@ -58,5 +58,29 @@
       "faceValue": 40,
       "status": "preview"
     }
+  ],
+  "auctions": [
+    {
+      "id": "christmas-eve-emergency-kit",
+      "title": "Christmas Eve Emergency Wrapping Kit",
+      "openingBid": 20,
+      "bidIncrement": 5,
+      "closeAt": "2026-12-06T19:00:00-06:00",
+      "timeZone": "America/Chicago",
+      "bidUrl": "https://form.jotform.com/263334791324054",
+      "bidReview": "manual",
+      "winner": null
+    },
+    {
+      "id": "kc-family-memory-maker",
+      "title": "KC Family Memory Maker",
+      "openingBid": 40,
+      "bidIncrement": 5,
+      "closeAt": "2026-12-06T19:00:00-06:00",
+      "timeZone": "America/Chicago",
+      "bidUrl": "https://form.jotform.com/263335063248052",
+      "bidReview": "manual",
+      "winner": null
+    }
   ]
 }
