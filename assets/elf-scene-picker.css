@@ -3,6 +3,157 @@
   display: none !important;
 }
 
+.deluxe-hero {
+  grid-template-columns: 1.05fr .95fr;
+  align-items: start;
+  scroll-margin-top: 160px;
+}
+
+.nav-inner nav {
+  flex-wrap: wrap;
+}
+
+.deluxe-hero h1 {
+  font-size: clamp(3.1rem, 4.7vw, 4.7rem);
+}
+
+.deluxe-hero .hero-image {
+  margin: 0;
+}
+
+.deluxe-hero-price {
+  display: flex;
+  align-items: baseline;
+  gap: 16px;
+  margin: 0 0 12px;
+  color: var(--green);
+  font-size: 3.2rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.deluxe-hero-price s {
+  color: var(--muted);
+  font-size: 1.3rem;
+  font-weight: 400;
+}
+
+.deluxe-sale-copy {
+  color: var(--red);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.deluxe-scene-gallery {
+  scroll-margin-top: 140px;
+  padding-top: 28px;
+}
+
+.deluxe-scene-intro {
+  max-width: 850px;
+  margin-bottom: 30px;
+}
+
+.deluxe-scene-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px 22px;
+}
+
+.deluxe-scene-card {
+  min-width: 0;
+  padding: 12px 12px 19px;
+  border: 1px solid #d8decd;
+  border-radius: 15px;
+  background: var(--paper);
+}
+
+.deluxe-scene-card a {
+  display: block;
+  border-radius: 8px;
+}
+
+.deluxe-scene-card img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+.deluxe-scene-card h3 {
+  margin: 18px 3px 9px;
+  line-height: 1.4;
+}
+
+.deluxe-scene-card p {
+  margin: 0 3px;
+  color: var(--muted);
+  font-size: .9rem;
+  line-height: 1.65;
+}
+
+@media (max-width: 780px) {
+  .deluxe-hero {
+    grid-template-columns: 1fr;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .deluxe-hero .hero-copy {
+    display: contents;
+  }
+
+  .deluxe-hero .hero-copy > * {
+    margin: 0;
+  }
+
+  .deluxe-hero h1 {
+    order: 1;
+  }
+
+  .deluxe-hero .hero-image {
+    order: 2;
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .deluxe-hero-price {
+    order: 3;
+  }
+
+  .deluxe-hero .lead {
+    order: 4;
+  }
+
+  .deluxe-sale-copy {
+    order: 5;
+  }
+
+  .deluxe-hero .hero-actions {
+    order: 6;
+  }
+
+  .deluxe-hero .hero-fine {
+    order: 7;
+  }
+
+  .deluxe-hero .hero-copy > p:last-child {
+    order: 8;
+  }
+
+  .deluxe-scene-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 550px) {
+  .deluxe-scene-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
 .scene-deal-banner {
   padding: 17px 24px;
   background: var(--gold);
