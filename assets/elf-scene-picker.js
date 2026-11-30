@@ -21,11 +21,15 @@
   const deluxeRequests = Array.from(document.querySelectorAll(`a[href^="${orderForm}"]`))
     .filter(link => new URL(link.href).searchParams.get('q5_radio3')?.startsWith('12-Day Deluxe'))
     .map(link => ({ link, href: link.getAttribute('href'), text: link.textContent }));
-  const deluxePrice = document.querySelector('#deluxe-elf-kit .offer-price');
-  const regularDeluxePrice = deluxePrice.textContent;
+  const deluxePrices = Array.from(document.querySelectorAll('[data-deluxe-price], #deluxe-elf-kit .offer-price'))
+    .map(element => ({ element, regularText: element.textContent }));
+  const deluxeOfferLabel = document.querySelector('[data-deluxe-offer-label]');
+  const regularOfferLabel = deluxeOfferLabel.textContent;
+  const deluxeOfferDeadline = document.querySelector('[data-deluxe-offer-deadline]');
+  const regularOfferDeadline = deluxeOfferDeadline.textContent;
 
   if (employeeOffer) {
-    document.querySelector('.scene-deal-banner strong').textContent = 'TSR employee offer · 3 scenes for $12 or 5 for $20 · through Sunday, December 6';
+    document.querySelector('.scene-deal-banner strong').textContent = 'TSR employee offer · Deluxe Elf Kit $36 · through Sunday, December 6';
     builder.querySelector('.scene-deal-copy').textContent = 'TSR employee offer · Pick 3 scenes for $12 or 5 scenes for $20.';
     document.getElementById('scene-offer-instructions').textContent = `Choose your kit size, then add your favorite scenes below. TSR employee requests close ${offerDeadline}. Need a larger kit? Ask for a quote in your order Notes.`;
     document.querySelector('.scene-bundle-options legend').textContent = 'Choose your TSR employee scene kit';
@@ -123,28 +127,30 @@
     document.querySelectorAll('[data-tsr-active]').forEach(element => {
       element.hidden = !employeeOffer || !saleIsActive;
     });
-    if (employeeOffer) {
-      deluxePrice.textContent = saleIsActive ? '$36' : regularDeluxePrice;
-      deluxeRequests.forEach(request => {
-        request.link.setAttribute('href', request.href);
-        request.link.textContent = request.text;
-        if (!saleIsActive) return;
-        const url = new URL(request.href);
-        const originalNotes = url.searchParams.get('q8_textarea6');
-        const notes = [
-          originalNotes,
-          'TSR employee Deluxe Elf Advent & Scene Kit request',
-          'Bundle quantity 1. Regular Deluxe price $45, less 20% employee discount, item subtotal $36 before fulfillment and applicable tax.',
-          `TSR employee offer requests close ${offerDeadline}.`,
-          'Scene bundles use their displayed $12 or $20 price. Local delivery $10 or shipping $10.',
-          'Please confirm employee eligibility, stock, timing, and full total before payment.'
-        ].filter(Boolean).join('\n');
-        url.searchParams.set('q6_number4', '1');
-        url.searchParams.set('q8_textarea6', notes);
-        request.link.href = url.toString();
-        request.link.textContent = request.text.replace('$45', '$36');
-      });
-    }
+    deluxePrices.forEach(price => { price.element.textContent = saleIsActive ? '$36' : price.regularText; });
+    document.querySelectorAll('[data-deluxe-regular]').forEach(element => { element.hidden = !saleIsActive; });
+    deluxeOfferLabel.textContent = saleIsActive ? `${offerName} · Save $9 on the Deluxe kit` : regularOfferLabel;
+    deluxeOfferDeadline.textContent = saleIsActive ? `Deluxe offer requests close ${offerDeadline}. Confirmed total includes any fulfillment charge and applicable tax.` : regularOfferDeadline;
+    deluxeRequests.forEach(request => {
+      request.link.setAttribute('href', request.href);
+      request.link.textContent = request.text;
+      if (!saleIsActive) return;
+      const url = new URL(request.href);
+      const originalNotes = url.searchParams.get('q8_textarea6');
+      const discount = employeeOffer ? 'Regular Deluxe price $45, less 20% employee discount, item subtotal $36' : 'Regular Deluxe price $45. Cyber Monday item subtotal $36';
+      const notes = [
+        originalNotes,
+        `12-Day Deluxe Elf Adventures & Accessories - ${offerName} request`,
+        `Bundle quantity 1. ${discount} before fulfillment and applicable tax.`,
+        `${offerName} requests close ${offerDeadline}.`,
+        'Local delivery $10 or shipping $10.',
+        'Please confirm employee eligibility when applicable, stock, timing, and full total before payment.'
+      ].filter(Boolean).join('\n');
+      url.searchParams.set('q6_number4', '1');
+      url.searchParams.set('q8_textarea6', notes);
+      request.link.href = url.toString();
+      request.link.textContent = request.text.replace('$45', '$36');
+    });
     summary.hidden = !saleIsActive;
     scenes.forEach(scene => { scene.label.hidden = !saleIsActive; });
     updateSelection();
@@ -160,9 +166,9 @@
     if (requestLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
   });
   deluxeRequests.forEach(request => request.link.addEventListener('click', event => {
-    const employeeOfferWasActive = employeeOffer && saleIsActive;
+    const offerWasActive = saleIsActive;
     updatePromotion();
-    if (employeeOfferWasActive && !saleIsActive) event.preventDefault();
+    if (offerWasActive && !saleIsActive) event.preventDefault();
   }));
 
   const header = document.querySelector('header');
