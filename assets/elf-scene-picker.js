@@ -5,11 +5,11 @@
   const employeeOffer = new URLSearchParams(window.location.search).get('offer') === 'tsr';
   const saleStarts = Date.parse('2026-11-30T00:00:00-06:00');
   const saleEnds = Date.parse(employeeOffer ? '2026-12-07T00:00:00-06:00' : '2026-12-01T00:00:00-06:00');
-  const deluxeSaleEnds = Date.parse(employeeOffer ? '2026-12-07T00:00:00-06:00' : '2026-12-04T00:00:00-06:00');
+  const deluxeSaleEnds = Date.parse(employeeOffer ? '2026-12-07T00:00:00-06:00' : '2026-12-05T00:00:00-06:00');
   const offerName = employeeOffer ? 'TSR employee offer' : 'Cyber Monday';
   const offerDeadline = employeeOffer ? 'December 6, 2026 at 11:59 pm Central' : 'November 30, 2026 at 11:59 pm Central';
   const deluxeOfferName = employeeOffer ? offerName : 'Holiday Deluxe offer';
-  const deluxeDeadline = employeeOffer ? offerDeadline : 'December 3, 2026 at 11:59 pm Central';
+  const deluxeDeadline = employeeOffer ? offerDeadline : 'December 4, 2026 at 11:59 pm Central';
   const orderForm = 'https://form.jotform.com/263188443651058';
   const summary = document.getElementById('scene-selection-summary');
   const status = document.getElementById('scene-selection-status');
