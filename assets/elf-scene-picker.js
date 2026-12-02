@@ -3,7 +3,7 @@
   if (!builder) return;
 
   // A single-scene price must be supplied by the maker; never infer it from bundles.
-  const singleScenePrice = null;
+  const singleScenePrice = 5;
   const orderForm = 'https://form.jotform.com/263188443651058';
   const saleStarts = Date.parse('2026-11-30T00:00:00-06:00');
   const deluxeSaleEnds = Date.parse('2026-12-06T00:00:00-06:00');
