@@ -2,15 +2,13 @@
   const builder = document.getElementById('build-your-own');
   if (!builder) return;
 
-  const employeeOffer = new URLSearchParams(window.location.search).get('offer') === 'tsr';
+  // A single-scene price must be supplied by the maker; never infer it from bundles.
+  const singleScenePrice = null;
+  const orderForm = 'https://form.jotform.com/263188443651058';
   const saleStarts = Date.parse('2026-11-30T00:00:00-06:00');
-  const saleEnds = Date.parse(employeeOffer ? '2026-12-07T00:00:00-06:00' : '2026-12-01T00:00:00-06:00');
   const deluxeSaleEnds = Date.parse('2026-12-06T00:00:00-06:00');
-  const offerName = employeeOffer ? 'TSR employee offer' : 'Cyber Monday';
-  const offerDeadline = employeeOffer ? 'December 6, 2026 at 11:59 pm Central' : 'November 30, 2026 at 11:59 pm Central';
   const deluxeOfferName = 'Holiday Deluxe offer for everyone';
   const deluxeDeadline = 'December 5, 2026 at 11:59 pm Central';
-  const orderForm = 'https://form.jotform.com/263188443651058';
   const summary = document.getElementById('scene-selection-summary');
   const status = document.getElementById('scene-selection-status');
   const selectedList = document.getElementById('selected-scene-names');
@@ -18,8 +16,14 @@
   const requestLink = document.getElementById('scene-kit-request');
   const bundleOptions = Array.from(document.querySelectorAll('[name="scene-bundle-size"]'));
   const selectedScenes = new Set();
-  const scenes = [];
-  let saleIsActive = false;
+  const scenes = Array.from(document.querySelectorAll('.photo-card')).map(card => ({
+    id: card.id,
+    title: card.querySelector('h3').textContent.trim(),
+    description: card.querySelector('.photo-copy > p').textContent.trim(),
+    input: card.querySelector('[name="elf-scene"]'),
+    label: card.querySelector('.scene-select'),
+    orderLink: card.querySelector('.scene-individual-order')
+  }));
   let deluxeSaleIsActive = false;
 
   const deluxeRequests = Array.from(document.querySelectorAll(`a[href^="${orderForm}"]`))
@@ -32,61 +36,48 @@
   const deluxeOfferDeadline = document.querySelector('[data-deluxe-offer-deadline]');
   const regularOfferDeadline = deluxeOfferDeadline.textContent;
 
-  if (employeeOffer) {
-    document.querySelector('.scene-deal-banner strong').textContent = 'Deluxe Elf Kit $36 for everyone · through Saturday, December 5';
-    builder.querySelector('.scene-deal-copy').textContent = 'TSR employee offer · Pick 3 scenes for $12 or 5 scenes for $20.';
-    document.getElementById('scene-offer-instructions').textContent = `Choose your kit size, then add your favorite scenes below. TSR employee requests close ${offerDeadline}. Need a larger kit? Ask for a quote in your order Notes.`;
-    document.querySelector('.scene-bundle-options legend').textContent = 'Choose your TSR employee scene kit';
+  function orderUrl(selected, mode) {
+    const individual = mode === 'individual';
+    const price = individual ? (singleScenePrice === null ? null : selected.length * singleScenePrice) : (mode === '3' ? 12 : 20);
+    const notes = [
+      individual ? 'Individual Elf Scene order request' : `Build Your Own Elf Scene Bundle - pick ${mode}`,
+      `Order quantity 1. ${selected.length} distinct scene${selected.length === 1 ? '' : 's'}.`,
+      price === null ? 'Please quote individual scene prices and the full total before payment.' : `Scene subtotal $${price} before fulfillment and applicable tax.`,
+      ...selected.map((scene, index) => `${index + 1}. ${scene.title}${selected.length <= 5 ? ` — ${scene.description}` : ''}`),
+      'Elf doll and household staging items are not included.',
+      'Liberty pickup by arrangement. Local delivery $10 or shipping $10 per order.',
+      'Please confirm stock, included pieces, timing, and full total before payment.'
+    ].join('\n');
+    const url = new URL(orderForm);
+    url.searchParams.set('q5_radio3', 'Individual craft or custom gift');
+    url.searchParams.set('q6_number4', '1');
+    url.searchParams.set('q8_textarea6', notes);
+    return url.toString().replace(/\+/g, '%20');
   }
 
-  document.querySelectorAll('.photo-card').forEach(card => {
-    const title = card.querySelector('h3').textContent.trim();
-    const copy = card.querySelector('.photo-copy');
-    if (card.id === 'scene-elf-grabber') {
-      const note = document.createElement('p');
-      note.className = 'scene-picker-note';
-      note.textContent = 'Assembled grabber available separately for $10.';
-      copy.append(note);
-      return;
-    }
-
-    const label = document.createElement('label');
-    label.className = 'scene-select';
-    label.hidden = true;
-    const input = document.createElement('input');
-    input.type = 'checkbox';
-    input.name = 'cyber-scene';
-    input.value = card.id;
-    input.setAttribute('aria-label', `Choose ${title}`);
-    const labelText = document.createElement('span');
-    labelText.textContent = 'Add to my scene kit';
-    label.append(input, labelText);
-    copy.append(label);
-    scenes.push({ id: card.id, title, input, label });
-
-    input.addEventListener('change', () => {
-      if (input.checked) selectedScenes.add(card.id);
-      else selectedScenes.delete(card.id);
-      updateSelection();
-    });
-  });
-
   function updateSelection() {
-    const bundleSize = Number(bundleOptions.find(option => option.checked).value);
+    const mode = bundleOptions.find(option => option.checked).value;
+    const individual = mode === 'individual';
+    const bundleSize = individual ? null : Number(mode);
     const count = selectedScenes.size;
     const selected = scenes.filter(scene => selectedScenes.has(scene.id));
-    const remaining = bundleSize - count;
-    const exactCount = remaining === 0;
-    const price = bundleSize === 3 ? 12 : 20;
+    const ready = individual ? count > 0 : count === bundleSize;
+    const price = individual ? (singleScenePrice === null ? null : count * singleScenePrice) : (mode === '3' ? 12 : 20);
 
     scenes.forEach(scene => {
       scene.input.checked = selectedScenes.has(scene.id);
-      scene.input.disabled = !saleIsActive || (count >= bundleSize && !scene.input.checked);
+      scene.input.disabled = !individual && count >= bundleSize && !scene.input.checked;
+      scene.label.querySelector('span').textContent = scene.input.checked ? 'Added to my order' : 'Add to my order';
     });
-
-    if (remaining < 0) status.textContent = `${count} selected. Remove ${-remaining} to request ${bundleSize} scenes.`;
-    else if (exactCount) status.textContent = `${count} of ${bundleSize} selected. Your scene kit is ready to request.`;
-    else status.textContent = `${count} of ${bundleSize} selected. Choose ${remaining} more.`;
+    if (individual) {
+      status.textContent = count === 0 ? 'Choose at least 1 scene.' : `${count} scene${count === 1 ? '' : 's'} selected${price === null ? ' · price confirmed before payment.' : ` · $${price} before fulfillment and tax.`}`;
+    } else if (count > bundleSize) {
+      status.textContent = `${count} selected. Remove ${count - bundleSize} to request the ${bundleSize}-scene bundle.`;
+    } else if (ready) {
+      status.textContent = `${count} of ${bundleSize} selected · $${price} before fulfillment and tax.`;
+    } else {
+      status.textContent = `${count} of ${bundleSize} selected. Choose ${bundleSize - count} more.`;
+    }
 
     selectedList.replaceChildren();
     selected.forEach(scene => {
@@ -96,45 +87,54 @@
     });
     selectedDetails.hidden = count === 0;
     document.getElementById('scene-clear').disabled = count === 0;
-
-    requestLink.setAttribute('aria-disabled', String(!saleIsActive || !exactCount));
-    requestLink.textContent = exactCount ? `Request ${bundleSize} scenes · $${price}` : 'Choose your scenes first';
+    document.getElementById('scene-select-all').hidden = !individual;
+    requestLink.setAttribute('aria-disabled', String(!ready));
+    requestLink.textContent = !ready ? 'Choose your scenes first' : `Request ${count} scene${count === 1 ? '' : 's'}${price === null ? '' : ` · $${price}`}`;
     requestLink.removeAttribute('href');
     requestLink.setAttribute('tabindex', '-1');
-    if (!saleIsActive || !exactCount) return;
-
-    const notes = [
-      `Build Your Own Elf Scene Kit - ${offerName} request`,
-      `Bundle quantity 1. ${bundleSize} distinct scenes for $${price} total before fulfillment and applicable tax.`,
-      ...selected.map((scene, index) => `${index + 1}. ${scene.title}`),
-      `${offerName} requests close ${offerDeadline}.`,
-      'Liberty pickup by arrangement. Local delivery $10 or shipping $10.',
-      'Please confirm employee eligibility when applicable, stock, included pieces, timing, and full total before payment.'
-    ].join('\n');
-    const url = new URL(orderForm);
-    url.searchParams.set('q5_radio3', 'Individual craft or custom gift');
-    url.searchParams.set('q6_number4', '1');
-    url.searchParams.set('q8_textarea6', notes);
-    requestLink.href = url.toString().replace(/\+/g, '%20');
-    requestLink.removeAttribute('tabindex');
+    if (ready) {
+      requestLink.href = orderUrl(selected, mode);
+      requestLink.removeAttribute('tabindex');
+    }
   }
 
+  scenes.forEach(scene => {
+    scene.label.hidden = false;
+    scene.orderLink.href = orderUrl([scene], 'individual');
+    if (singleScenePrice !== null) scene.orderLink.textContent = `Order this scene · $${singleScenePrice}`;
+    scene.input.addEventListener('change', () => {
+      if (scene.input.checked) selectedScenes.add(scene.id);
+      else selectedScenes.delete(scene.id);
+      updateSelection();
+    });
+  });
+  if (singleScenePrice !== null) {
+    document.getElementById('individual-scene-pricing').textContent = `Individual scenes $${singleScenePrice} each. Pick 3 different scenes for $12 or 5 for $20. Prices are before fulfillment and applicable tax.`;
+    bundleOptions.find(option => option.value === 'individual').parentElement.lastChild.textContent = `Individual scenes · $${singleScenePrice} each`;
+  }
+  summary.hidden = false;
+  bundleOptions.forEach(option => option.addEventListener('change', updateSelection));
+  document.getElementById('scene-clear').addEventListener('click', () => {
+    selectedScenes.clear();
+    updateSelection();
+  });
+  document.getElementById('scene-select-all').addEventListener('click', () => {
+    if (!bundleOptions.find(option => option.value === 'individual').checked) return;
+    scenes.forEach(scene => selectedScenes.add(scene.id));
+    updateSelection();
+  });
+  requestLink.addEventListener('click', event => {
+    updateSelection();
+    if (requestLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
+  });
+
+  // Only the Deluxe promotion expires; individual scenes and custom bundles stay open.
   function updatePromotion() {
     const now = Date.now();
-    saleIsActive = now >= saleStarts && now < saleEnds;
     deluxeSaleIsActive = now >= saleStarts && now < deluxeSaleEnds;
-    document.querySelectorAll('[data-deluxe-active]').forEach(element => {
-      element.hidden = !deluxeSaleIsActive;
-    });
-    document.querySelectorAll('[data-cyber-active]').forEach(element => {
-      element.hidden = !saleIsActive;
-    });
-    document.querySelectorAll('[data-cyber-fallback]').forEach(element => {
-      element.hidden = saleIsActive;
-    });
-    document.querySelectorAll('[data-tsr-active]').forEach(element => {
-      element.hidden = !employeeOffer || !saleIsActive;
-    });
+    document.querySelectorAll('[data-deluxe-active]').forEach(element => { element.hidden = !deluxeSaleIsActive; });
+    const bannerTitle = document.querySelector('.scene-deal-banner strong');
+    if (bannerTitle) bannerTitle.textContent = 'Deluxe Elf Kit $36 for everyone · through Saturday, December 5';
     deluxePrices.forEach(price => { price.element.textContent = deluxeSaleIsActive ? '$36' : price.regularText; });
     document.querySelectorAll('[data-deluxe-payment]').forEach(link => {
       const url = new URL(link.dataset.paymentBase);
@@ -160,39 +160,18 @@
       const url = new URL(request.href);
       const originalNotes = url.searchParams.get('q8_textarea6');
       const discount = 'Regular Deluxe price $45. Holiday Deluxe item subtotal $36 for everyone';
-      const notes = [
-        originalNotes,
-        `12-Day Deluxe Elf Adventures & Accessories - ${deluxeOfferName} request`,
-        `Bundle quantity 1. ${discount} before fulfillment and applicable tax.`,
-        `${deluxeOfferName} requests close ${deluxeDeadline}.`,
-        'Local delivery $10 or shipping $10.',
-        'Please confirm employee eligibility when applicable, stock, timing, and full total before payment.'
-      ].filter(Boolean).join('\n');
+      const notes = [originalNotes, `12-Day Deluxe Elf Adventures & Accessories - ${deluxeOfferName} request`, `Bundle quantity 1. ${discount} before fulfillment and applicable tax.`, `${deluxeOfferName} requests close ${deluxeDeadline}.`, 'Local delivery $10 or shipping $10.', 'Please confirm employee eligibility when applicable, stock, timing, and full total before payment.'].filter(Boolean).join('\n');
       url.searchParams.set('q6_number4', '1');
       url.searchParams.set('q8_textarea6', notes);
       request.link.href = url.toString().replace(/\+/g, '%20');
       request.link.textContent = request.text.replace('$45', '$36');
     });
-    summary.hidden = !saleIsActive;
-    scenes.forEach(scene => { scene.label.hidden = !saleIsActive; });
-    updateSelection();
   }
-
-  bundleOptions.forEach(option => option.addEventListener('change', updateSelection));
-  document.getElementById('scene-clear').addEventListener('click', () => {
-    selectedScenes.clear();
-    updateSelection();
-  });
-  requestLink.addEventListener('click', event => {
-    updatePromotion();
-    if (requestLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
-  });
   deluxeRequests.forEach(request => request.link.addEventListener('click', event => {
     const offerWasActive = deluxeSaleIsActive;
     updatePromotion();
     if (offerWasActive && !deluxeSaleIsActive) event.preventDefault();
   }));
-
   const header = document.querySelector('header');
   function updateSummaryPosition() {
     summary.style.setProperty('--scene-cart-top', `${Math.ceil(header.getBoundingClientRect().height) + 12}px`);
@@ -200,7 +179,7 @@
   updateSummaryPosition();
   if ('ResizeObserver' in window) new ResizeObserver(updateSummaryPosition).observe(header);
   else window.addEventListener('resize', updateSummaryPosition);
-
+  updateSelection();
   updatePromotion();
   window.setInterval(updatePromotion, 30000);
 })();

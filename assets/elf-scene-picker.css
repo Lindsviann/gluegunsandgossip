@@ -364,3 +364,19 @@
     font-size: .84rem;
   }
 }
+
+.scene-purchase { margin-top: 16px; }
+.scene-purchase .scene-individual-order { width: 100%; font-size: 1rem; }
+.scene-selection-tools { display: flex; gap: 22px; flex-wrap: wrap; margin-top: 10px; }
+.photo-card { scroll-margin-top: 150px; }
+.scene-select { font-size: 1rem; }
+.scene-kit-details, .scene-builder .scene-kit-details, .scene-picker-note { font-size: 1rem; line-height: 1.6; }
+.scene-bundle-option { font-size: 1rem; }
+@media (max-width: 780px) {
+  .scene-selection-summary { position: static; }
+  .scene-bundle-options { display: grid; grid-template-columns: 1fr; }
+  .scene-bundle-option { font-size: 1rem; }
+  .scene-selection-actions { flex-direction: column; align-items: stretch; }
+  .scene-selection-actions .button { max-width: none; font-size: 1rem; }
+  .scene-selection-actions p, .scene-select { font-size: 1rem; }
+}
