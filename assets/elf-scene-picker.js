@@ -45,7 +45,7 @@
       price === null ? 'Please quote individual scene prices and the full total before payment.' : `Scene subtotal $${price} before fulfillment and applicable tax.`,
       ...selected.map((scene, index) => `${index + 1}. ${scene.title}${selected.length <= 5 ? ` — ${scene.description}` : ''}`),
       'Elf doll and household staging items are not included.',
-      'Liberty pickup by arrangement. Local delivery $10 or shipping $10 per order.',
+      'Liberty pickup by arrangement. Special elf delivery or public meet-up $5 per order; standard local delivery $10 or shipping $10. Add your requested date and delivery or public meet-up preference in Notes. Lindsey confirms availability, time, and location before payment.',
       'Please confirm stock, included pieces, timing, and full total before payment.'
     ].join('\n');
     const url = new URL(orderForm);
@@ -160,7 +160,7 @@
       const url = new URL(request.href);
       const originalNotes = url.searchParams.get('q8_textarea6');
       const discount = 'Regular Deluxe price $45. Holiday Deluxe item subtotal $36 for everyone';
-      const notes = [originalNotes, `12-Day Deluxe Elf Adventures & Accessories - ${deluxeOfferName} request`, `Bundle quantity 1. ${discount} before fulfillment and applicable tax.`, `${deluxeOfferName} requests close ${deluxeDeadline}.`, 'Local delivery $10 or shipping $10.', 'Please confirm employee eligibility when applicable, stock, timing, and full total before payment.'].filter(Boolean).join('\n');
+      const notes = [originalNotes, `12-Day Deluxe Elf Adventures & Accessories - ${deluxeOfferName} request`, `Bundle quantity 1. ${discount} before fulfillment and applicable tax.`, `${deluxeOfferName} requests close ${deluxeDeadline}.`, 'Liberty pickup by arrangement. Special elf delivery or public meet-up $5 per order; standard local delivery $10 or shipping $10. Add your requested date and delivery or public meet-up preference in Notes. Lindsey confirms availability, time, and location before payment.', 'Please confirm employee eligibility when applicable, stock, timing, and full total before payment.'].filter(Boolean).join('\n');
       url.searchParams.set('q6_number4', '1');
       url.searchParams.set('q8_textarea6', notes);
       request.link.href = url.toString().replace(/\+/g, '%20');
