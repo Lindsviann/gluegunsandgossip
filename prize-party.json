@@ -1,14 +1,15 @@
 {
-  "updatedAt": "2026-12-01",
+  "updatedAt": "2026-12-02",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
-    "status": "upcoming",
+    "status": "open",
     "drawAt": "2026-12-07T15:30:00-06:00",
     "timeZone": "America/Chicago",
     "prize": "Laundry and household essentials basket",
     "winner": null,
-    "audience": "Tiffany Springs staff"
+    "audience": "Tiffany Springs staff",
+    "number": 3
   },
   "winners": [
     {
@@ -36,26 +37,125 @@
     "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
   },
   "freeDrawings": [],
-  "raffles": [],
-  "previews": [
+  "raffles": [
     {
       "id": "home-sweet-stock-up",
+      "number": 3,
       "title": "Home Sweet Stock-Up",
-      "status": "upcoming",
+      "status": "open",
+      "ticketPrice": 3,
+      "pairPrice": 5,
       "drawAt": "2026-12-07T15:30:00-06:00",
-      "timeZone": "America/Chicago"
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-3-payment",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
     },
+    {
+      "id": "cozy-christmas-night-in",
+      "number": 4,
+      "title": "Small TV · Cozy Christmas Night In",
+      "status": "open",
+      "ticketPrice": 3,
+      "pairPrice": 5,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-4-payment",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
+    {
+      "id": "toys-and-mcdonalds",
+      "number": 5,
+      "title": "Toys & McDonald’s",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-5-payment",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
+    {
+      "id": "makeup-and-camera",
+      "number": 6,
+      "title": "Makeup & Camera",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-6-payment",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
+    {
+      "id": "holiday-kitchen",
+      "number": 7,
+      "title": "Holiday Kitchen",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-7-payment",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
+    {
+      "id": "smart-home-duo",
+      "number": 8,
+      "title": "Smart Home Duo",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-8-payment",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
+    {
+      "id": "cocoa-and-smores",
+      "number": 9,
+      "title": "Cocoa & S’mores",
+      "status": "open",
+      "ticketPrice": 1,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-9-payment",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    }
+  ],
+  "previews": [
     {
       "id": "fresh-start-stock-up",
       "title": "Fresh Start Stock-Up",
       "status": "postponed"
-    },
-    {
-      "id": "mcdonalds-meal-break",
-      "title": "McDonald’s Meal Break",
-      "contents": "Four $10 McDonald’s gift cards",
-      "faceValue": 40,
-      "status": "preview"
     }
   ],
   "auctions": [
@@ -82,6 +182,20 @@
       "bidReview": "live",
       "winner": null,
       "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
+    }
+  ],
+  "completedRaffles": [
+    {
+      "number": 1,
+      "title": "Thanksgiving Basket",
+      "status": "completed",
+      "winner": "Gloria Cruz"
+    },
+    {
+      "number": 2,
+      "title": "NeeDoh · Squish & Sip",
+      "status": "completed",
+      "winner": "J Kaelyn Routh"
     }
   ]
 }
