@@ -143,62 +143,7 @@
     });
     document.querySelectorAll('[data-deluxe-total]').forEach(total => {
       const fee = Number(total.dataset.deluxeTotal);
-      total.textContent = '
-    document.querySelectorAll('[data-deluxe-regular]').forEach(element => { element.hidden = !deluxeSaleIsActive; });
-    deluxeOfferLabel.textContent = deluxeSaleIsActive ? `${deluxeOfferName} · Save $9 on the Deluxe kit` : regularOfferLabel;
-    deluxeOfferDeadline.textContent = deluxeSaleIsActive ? `Deluxe offer requests close ${deluxeDeadline}. Confirmed total includes any fulfillment charge and applicable tax.` : regularOfferDeadline;
-    deluxeRequests.forEach(request => {
-      request.link.setAttribute('href', request.href);
-      request.link.textContent = request.text;
-      if (!deluxeSaleIsActive) return;
-      const url = new URL(request.href);
-      const originalNotes = url.searchParams.get('q8_textarea6');
-      const discount = 'Regular Deluxe price $45. Holiday Deluxe item subtotal $36 for everyone';
-      const notes = [
-        originalNotes,
-        `12-Day Deluxe Elf Adventures & Accessories - ${deluxeOfferName} request`,
-        `Bundle quantity 1. ${discount} before fulfillment and applicable tax.`,
-        `${deluxeOfferName} requests close ${deluxeDeadline}.`,
-        'Local delivery $10 or shipping $10.',
-        'Please confirm employee eligibility when applicable, stock, timing, and full total before payment.'
-      ].filter(Boolean).join('\n');
-      url.searchParams.set('q6_number4', '1');
-      url.searchParams.set('q8_textarea6', notes);
-      request.link.href = url.toString().replace(/\+/g, '%20');
-      request.link.textContent = request.text.replace('$45', '$36');
-    });
-    summary.hidden = !saleIsActive;
-    scenes.forEach(scene => { scene.label.hidden = !saleIsActive; });
-    updateSelection();
-  }
-
-  bundleOptions.forEach(option => option.addEventListener('change', updateSelection));
-  document.getElementById('scene-clear').addEventListener('click', () => {
-    selectedScenes.clear();
-    updateSelection();
-  });
-  requestLink.addEventListener('click', event => {
-    updatePromotion();
-    if (requestLink.getAttribute('aria-disabled') === 'true') event.preventDefault();
-  });
-  deluxeRequests.forEach(request => request.link.addEventListener('click', event => {
-    const offerWasActive = deluxeSaleIsActive;
-    updatePromotion();
-    if (offerWasActive && !deluxeSaleIsActive) event.preventDefault();
-  }));
-
-  const header = document.querySelector('header');
-  function updateSummaryPosition() {
-    summary.style.setProperty('--scene-cart-top', `${Math.ceil(header.getBoundingClientRect().height) + 12}px`);
-  }
-  updateSummaryPosition();
-  if ('ResizeObserver' in window) new ResizeObserver(updateSummaryPosition).observe(header);
-  else window.addEventListener('resize', updateSummaryPosition);
-
-  updatePromotion();
-  window.setInterval(updatePromotion, 30000);
-})();
- + ((deluxeSaleIsActive ? 36 : 45) + fee);
+      total.textContent = '$' + ((deluxeSaleIsActive ? 36 : 45) + fee);
     });
     const paymentOffer = document.getElementById('deluxe-payment-offer');
     if (paymentOffer) paymentOffer.textContent = deluxeSaleIsActive
