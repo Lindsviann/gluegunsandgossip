@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-02",
+  "updatedAt": "2026-12-03",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -38,6 +38,25 @@
   },
   "freeDrawings": [],
   "raffles": [
+    {
+      "id": "beauty-bundle",
+      "number": 10,
+      "title": "12 Days of Beauty Bundle",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "estimatedValue": 100,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-10-payment",
+      "imageUrl": "assets/prizes/12-days-of-beauty.webp",
+      "flyerUrl": "assets/prizes/raffle-10-beauty-flyer.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
     {
       "id": "home-sweet-stock-up",
       "number": 3,
