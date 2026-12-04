@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03",
+  "updatedAt": "2026-12-04",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -198,6 +198,18 @@
       "closeAt": "2026-12-06T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "bidUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/#kc-family-memory-maker",
+      "bidReview": "live",
+      "winner": null,
+      "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
+    },
+    {
+      "id": "little-desk-goose-and-friends",
+      "title": "Little Desk Goose & Friends",
+      "openingBid": 5,
+      "bidIncrement": 5,
+      "closeAt": null,
+      "timeZone": "America/Chicago",
+      "bidUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/#little-desk-goose-and-friends",
       "bidReview": "live",
       "winner": null,
       "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
