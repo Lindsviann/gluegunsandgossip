@@ -24,10 +24,26 @@
 </section><section id="winners" aria-labelledby="winner-heading"><div class="section-head"><h2 id="winner-heading">Past Raffles &amp; Winners</h2><p>Missed the reveal? Your result stays right here.</p></div><div class="grid"><article class="card reveal" aria-labelledby="reveal-title"><span class="tag" id="reveal-tag">Next winner reveal</span><h3 id="reveal-title">Who’s taking home Home Sweet Stock-Up?</h3><p id="reveal-copy">The winner will be posted here after the December 7 drawing.</p><button type="button" class="button" id="reveal-button" hidden>Celebrate the winner</button><p class="winner-name" id="revealed-name" role="status" hidden></p></article><article class="card winner-card" aria-labelledby="announced-heading"><span class="ribbon" aria-hidden="true">🏆</span><h3 id="announced-heading">Announced winners</h3><div id="winner-list"><p class="winner-name">J Kaelyn Routh</p><p>Squish &amp; Sip · NeeDoh Advent Calendar + mini kids’ Stanley</p><p class="winner-name">Gloria Cruz</p><p>Thanksgiving Basket · Congratulations!</p></div><form class="search-box" id="winner-search"><label for="winner-name-input">Look for your name</label><div class="search-row"><input id="winner-name-input" type="search" autocomplete="name" placeholder="Name you entered under" required maxlength="100"><button class="button" type="submit">Check</button></div><p id="search-result" class="search-result" role="status">Search posted winners.</p></form></article></div><div class="grid past-raffles"><article class="card" data-closed-raffle="1"><span class="tag">Raffle #1 · Closed</span><h3>Thanksgiving Basket</h3><p>Winner: Gloria Cruz</p><p>Entries and payments are closed.</p></article><article class="card" data-closed-raffle="2"><span class="tag">Raffle #2 · Closed</span><h3>NeeDoh · Squish &amp; Sip</h3><p>Winner: J Kaelyn Routh</p><p>Entries and payments are closed.</p></article></div><p class="refresh-status" id="refresh-status">Winner updates refresh every 30 seconds while this page is open.</p></section><section class="card staff-hub-group" id="free-drawings" aria-labelledby="free-heading">
   <h2 id="free-heading">Free Drawings</h2>
   <article id="funny-bone-comedy-night" aria-labelledby="funny-bone-heading">
-    <span class="tag">Coming soon · Free to enter</span>
+    <span class="tag">Free staff drawing</span>
     <h3 id="funny-bone-heading">🎤 Funny Bone Comedy Night</h3>
     <p><strong>$60 in gift cards:</strong> One Tiffany Springs Rehab staff member will win two $30 gift cards donated by Funny Bone Kansas City at Zona Rosa.</p>
-    <p>No purchase or donation required. The entry window and drawing date will be posted here.</p>
+    <p><strong>Drawing:</strong> Friday, December 11 at 3:30 p.m. Central. Enter before 3:30 p.m. Central that day.</p>
+    <p>One entry per Tiffany Springs Rehab staff member. All shifts welcome. No purchase or donation required.</p>
+    <div id="funny-bone-entry"><a class="button" href="https://form.jotform.com/263383522552053">Enter the free drawing</a></div>
+    <p id="funny-bone-closed" hidden>Entries are closed.</p>
+    <script>
+    (() => {
+      const deadline = Date.parse('2026-12-11T21:30:00Z');
+      const update = () => {
+        if (Date.now() < deadline) return;
+        document.getElementById('funny-bone-entry').hidden = true;
+        document.getElementById('funny-bone-closed').hidden = false;
+      };
+      update();
+      if (Date.now() < deadline) setTimeout(update, deadline - Date.now());
+      window.addEventListener('pageshow', update);
+    })();
+    </script>
   </article>
 </section><section class="staff-hub-group" id="auction" aria-labelledby="auction-heading" style="margin-top:1.25rem"><div class="section-head"><h2 id="auction-heading">Auctions</h2><span class="tag" id="auction-tag">Silent auction</span></div><div class="card auction-card"><p id="auction-copy">Little Desk Goose &amp; Friends starts at $5 with no end date set. Each auction shows the current highest bid and next minimum. All use $5 bid increases; check each item for its closing details.</p><p><a href="#kc-family-memory-maker">View KC Family Memory Maker</a></p><a class="button button-gold" href="#little-desk-goose-and-friends">View Desk Goose &amp; Friends</a></div><div class="bundle-preview-grid"><article class="card bundle-preview" id="little-desk-goose-and-friends">
 <a href="assets/prizes/desk-goose-friends.webp" aria-label="View the Little Desk Goose and Friends bundle"><img src="assets/prizes/desk-goose-friends.webp" width="1280" height="853" loading="lazy" alt="A tall white desk goose on a black stand, mini white geese, and red and white Christmas ducks arranged as a bundle."></a>
