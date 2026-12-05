@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-04",
+  "updatedAt": "2026-12-05",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -38,6 +38,24 @@
   },
   "freeDrawings": [],
   "raffles": [
+    {
+      "id": "cozy-night-in-tv-tumbler",
+      "number": 12,
+      "title": "Cozy Night In · TV & Tumbler",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "#raffle-12-payment",
+      "imageUrl": "assets/prizes/raffle-12-tv-tumbler-flyer.webp",
+      "flyerUrl": "assets/prizes/raffle-12-tv-tumbler-flyer.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
     {
       "id": "beauty-bundle",
       "number": 10,
