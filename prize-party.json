@@ -98,7 +98,7 @@
       "status": "open",
       "ticketPrice": 3,
       "pairPrice": 5,
-      "drawAt": null,
+      "drawAt": "2026-12-06T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "#raffle-4-payment",
       "paymentMethods": [
