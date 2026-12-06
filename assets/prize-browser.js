@@ -59,7 +59,7 @@
     });
     weekButtons.set(week.id,button);tabList.append(button);
   });
-  root.append(tabList, make('p', {class:'prize-browser-note'}, 'Grouped by drawing / closing date. Times Central. Undated prizes: Coming Up.'));
+  root.append(tabList, make('p', {class:'prize-browser-note'}, 'Grouped by featured week or drawing / closing date. Times Central.'));
   const panel = make('div', {id:'prize-week-panel',role:'tabpanel','aria-labelledby':'prize-week-'+state.week,tabindex:'0'});
   const tools = make('div', {class:'prize-tools'});
   const filters = make('div', {class:'prize-type-filters',role:'group','aria-label':'Filter prize type'});
@@ -120,7 +120,7 @@
     const toolbar=make('div',{class:'prize-dialog-toolbar'});
     const close=make('button',{type:'button',class:'prize-dialog-close','aria-label':'Close prize details'},'Close');
     toolbar.append(make('strong',{},typeLabel),close);dialog.append(toolbar,card);detailStore.append(dialog);
-    const item={id:card.id,card,kind,number,title,date,week:weekForDate(date),typeLabel,li,trigger,dialog,badge,price,dateText,action,search:normalize(title+' '+card.textContent+' '+typeLabel)};
+    const item={id:card.id,card,kind,number,title,date,week:['1','2','3','4'].includes(String(saved?.displayWeek))?String(saved.displayWeek):weekForDate(date),typeLabel,li,trigger,dialog,badge,price,dateText,action,search:normalize(title+' '+card.textContent+' '+typeLabel)};
     dateText.textContent=dateLabel(item);
     trigger.addEventListener('click',()=>openPrize(item));
     close.addEventListener('click',()=>dialog.close());

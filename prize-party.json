@@ -73,7 +73,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": "1"
     },
     {
       "id": "home-sweet-stock-up",
