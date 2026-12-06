@@ -15,7 +15,7 @@
     {id:'2', title:'Week 2', subtitle:'Dec 8–14'},
     {id:'3', title:'Week 3', subtitle:'Dec 15–21'},
     {id:'4', title:'Week 4', subtitle:'Dec 22–31'},
-    {id:'coming', title:'Coming Up', subtitle:'Dates to come'},
+    {id:'coming', title:'Dates Pending', subtitle:'Entries open'},
     {id:'all', title:'All Prizes', subtitle:'Every week'}
   ];
   const dateParts = value => Object.fromEntries(new Intl.DateTimeFormat('en-US', {timeZone,year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date(value)).filter(p => p.type !== 'literal').map(p => [p.type, Number(p.value)]));
@@ -26,7 +26,7 @@
     return String(Math.min(4, Math.ceil(parts.day / 7)));
   }
   const currentWeek = weekForDate(new Date().toISOString());
-  const state = {week:currentWeek === 'coming' ? 'all' : currentWeek,kind:'all',query:''};
+  const state = {week:'all',kind:'all',query:''};
   function make(tag, attributes = {}, text) {
     const element = document.createElement(tag);
     for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -43,7 +43,7 @@
   const root = make('section', {id:'prize-browser',class:'prize-browser','aria-labelledby':'prize-browser-heading','data-hub-view':'browse'});
   const heading = make('div', {class:'prize-browser-heading'});
   const headingCopy = make('div');
-  headingCopy.append(make('h2', {id:'prize-browser-heading'}, 'Choose your December prizes'), make('p', {}, 'Choose a week to browse. Use Enter & Pay for raffle tickets and optional free drawings.'));
+  headingCopy.append(make('h2', {id:'prize-browser-heading'}, 'Choose your December prizes'), make('p', {}, 'Raffles are open now! Browse every prize or choose a featured week, then use Enter & Pay.'));
   heading.append(headingCopy,make('a',{class:'button button-gold',href:'enter.html'},'Enter & Pay'));root.append(heading);
   const tabList = make('div', {class:'prize-week-tabs',role:'tablist','aria-label':'Choose a December drawing week'});
   const weekButtons = new Map();
@@ -59,7 +59,7 @@
     });
     weekButtons.set(week.id,button);tabList.append(button);
   });
-  root.append(tabList, make('p', {class:'prize-browser-note'}, 'Grouped by featured week or drawing / closing date. Times Central.'));
+  root.append(tabList, make('p', {class:'prize-browser-note'}, 'All open raffles accept entries now. Weeks organize the prizes; confirmed drawing dates are shown separately. Times Central.'));
   const panel = make('div', {id:'prize-week-panel',role:'tabpanel','aria-labelledby':'prize-week-'+state.week,tabindex:'0'});
   const tools = make('div', {class:'prize-tools'});
   const filters = make('div', {class:'prize-type-filters',role:'group','aria-label':'Filter prize type'});
@@ -89,7 +89,7 @@
   let openItem=null;
   let activeView='browse';
   function dateLabel(item) {
-    if (!item.date) return item.kind==='auction' ? 'No end date set' : 'Drawing date to come';
+    if (!item.date) return item.kind==='auction' ? 'No end date set' : 'Drawing date to be announced';
     const date=new Date(item.date);
     return new Intl.DateTimeFormat('en-US',{timeZone,weekday:'short',month:'short',day:'numeric'}).format(date)+' · '+new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit'}).format(date)+' Central';
   }
@@ -206,7 +206,7 @@
     items.forEach(item=>{
       const ended=item.card.hasAttribute('data-closed') || (item.date && Date.now()>=Date.parse(item.date)) || (item.kind==='auction'&&/bidding closed/i.test(item.card.querySelector('.tag')?.textContent||''));
       item.trigger.toggleAttribute('data-ended',Boolean(ended));
-      item.badge.textContent=item.typeLabel+(ended?' · Closed':'');
+      item.badge.textContent=item.typeLabel+(ended?' · Closed':item.kind==='auction'?' · Bidding open':' · Entries open');
       item.action.textContent=ended?'View prize details':item.kind==='auction'?'View prize & bid':item.kind==='free'?'View free drawing':'View prize & enter';
       if(item.kind==='auction'){
         const minimum=item.card.querySelector('[data-next]')?.textContent.trim();

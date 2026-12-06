@@ -74,7 +74,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 4
     },
     {
       "id": "beauty-bundle",
@@ -93,7 +94,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 2
     },
     {
       "id": "home-sweet-stock-up",
@@ -109,7 +111,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 1
     },
     {
       "id": "cozy-christmas-night-in",
@@ -125,7 +128,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 1
     },
     {
       "id": "toys-and-mcdonalds",
@@ -141,7 +145,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 2
     },
     {
       "id": "makeup-and-camera",
@@ -157,7 +162,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 3
     },
     {
       "id": "holiday-kitchen",
@@ -173,7 +179,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 4
     },
     {
       "id": "smart-home-duo",
@@ -189,7 +196,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 2
     },
     {
       "id": "cocoa-and-smores",
@@ -205,7 +213,8 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 3
     }
   ],
   "previews": [
