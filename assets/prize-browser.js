@@ -25,8 +25,7 @@
     if (parts.year !== 2026 || parts.month !== 12) return 'coming';
     return String(Math.min(4, Math.ceil(parts.day / 7)));
   }
-  const currentWeek = weekForDate(new Date().toISOString());
-  const state = {week:'all',kind:'all',query:''};
+  const state = {week:'all',kind:'raffle',query:''};
   function make(tag, attributes = {}, text) {
     const element = document.createElement(tag);
     for (const [key, value] of Object.entries(attributes)) element.setAttribute(key, value);
@@ -68,7 +67,7 @@
   [['all','Everything','All'],['raffle','Raffles','Raffles'],['auction','Auctions','Auctions'],['free','Free Drawings','Free']].forEach(([kind,title,short]) => {
     const button=make('button',{type:'button',class:'prize-filter','aria-label':title,'aria-pressed':'false','data-prize-kind':kind});
     button.append(make('span',{class:'prize-label'},title),make('span',{class:'prize-short','aria-hidden':'true'},short));
-    button.addEventListener('click',()=>{state.kind=kind;render();});
+    button.addEventListener('click',()=>{state.kind=kind;history.replaceState(null,'','#'+({all:'all-prizes',raffle:'raffles',auction:'auction',free:'free-drawings'}[kind]));render();});
     filters.append(button);filterButtons.set(kind,button);
   });
   const searchWrap=make('div',{class:'prize-search'});
@@ -142,16 +141,21 @@
   ['staff-fidget-sale','fresh-start-stock-up','grinch-grams'].forEach(id=>{const offer=document.getElementById(id);if(offer)offerGrid.append(offer);});
   staffOffers.append(offerGrid);info.append(staffOffers);
   const views={browse:root,winners,calendar,info};
-  const navItems=[['browse','Browse Prizes','#prize-browser'],['winners','Winners','#winners'],['calendar','Calendar','#december-calendar'],['info','Info & Offers','#important-info']];
+  const navItems=[['raffles','Raffles','#raffles'],['auctions','Auctions','#auction'],['free','Free Drawings','#free-drawings'],['winners','Winners','#winners'],['calendar','Calendar','#december-calendar'],['info','Info & Offers','#important-info']];
   const navLinks=new Map();oldNavigation.replaceChildren();
-  navItems.forEach(([view,label,href])=>{const link=make('a',{class:'staff-hub-tile',href,'aria-label':label,'data-prize-view':view});link.append(make('span',{class:'prize-label'},label),make('span',{class:'prize-short','aria-hidden':'true'},view==='browse'?'Browse':view==='info'?'Info':label));oldNavigation.append(link);navLinks.set(view,link);});
+  navItems.forEach(([view,label,href])=>{const link=make('a',{class:'staff-hub-tile',href,'aria-label':label,'data-prize-view':view});link.append(make('span',{class:'prize-label'},label),make('span',{class:'prize-short','aria-hidden':'true'},view==='free'?'Free Drawings':view==='info'?'Info':label));oldNavigation.append(link);navLinks.set(view,link);});
+  function updateNavigation() {
+    const key=activeView==='browse'?(state.kind==='auction'?'auctions':state.kind==='free'?'free':state.kind==='raffle'?'raffles':''):activeView;
+    navLinks.forEach((link,item)=>{if(item===key)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+  }
   function showView(view) {
     if(openItem)openItem.dialog.close();
     activeView=view;
     for(const [key,element] of Object.entries(views)){element.hidden=key!==view;element.dataset.hubView=key;}
-    navLinks.forEach((link,key)=>{if(key===view)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
+    updateNavigation();
   }
   function render() {
+    updateNavigation();
     weekButtons.forEach((button,key)=>{const selected=key===state.week;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;});
     filterButtons.forEach((button,key)=>button.setAttribute('aria-pressed',String(key===state.kind)));
     panel.setAttribute('aria-labelledby','prize-week-'+state.week);
@@ -168,8 +172,7 @@
     if(openItem && openItem!==item)openItem.dialog.close();
     activeView='browse';
     for(const [view,element] of Object.entries(views))element.hidden=view!=='browse';
-    navLinks.forEach((link,key)=>{if(key==='browse')link.setAttribute('aria-current','page');else link.removeAttribute('aria-current');});
-    state.week=item.week;state.kind='all';state.query='';search.value='';clear.hidden=true;render();
+    state.week=item.week;state.kind=item.kind;state.query='';search.value='';clear.hidden=true;render();
     openItem=item;
     if(updateHistory)history.pushState(null,'','#'+hash);
     if(!item.dialog.open)item.dialog.showModal();
@@ -181,15 +184,14 @@
     const item=items.find(item=>item.id===hash || (hash && item.card.querySelector('[id="'+CSS.escape(hash)+'"]')));
     if(item){openPrize(item,hash,updateHistory);return true;}
     const view=['winners','winner-search'].includes(hash)?'winners':hash==='december-calendar'||calendar.querySelector('[id="'+CSS.escape(hash||'no-target')+'"]')?'calendar':hash==='important-info'||info.querySelector('[id="'+CSS.escape(hash||'no-target')+'"]')?'info':'browse';
-    const known=['','prize-browser','staff-drawings','next-up','auction','free-drawings','countdown','winners','winner-search','december-calendar','important-info'].includes(hash)||view!=='browse';
+    const known=['','prize-browser','raffles','all-prizes','staff-drawings','next-up','auction','free-drawings','countdown','winners','winner-search','december-calendar','important-info'].includes(hash)||view!=='browse';
     if(!known)return false;
-    showView(view);
     if(view==='browse'){
-      if(hash==='auction'){state.kind='auction';state.week='all';}
-      else if(hash==='free-drawings'){state.kind='free';state.week='all';}
-      else if(hash==='next-up'){state.kind='raffle';state.week='all';}
-      render();
+      state.kind=hash==='auction'?'auction':hash==='free-drawings'?'free':hash==='all-prizes'?'all':'raffle';
+      state.week='all';state.query='';search.value='';clear.hidden=true;
     }
+    showView(view);
+    if(view==='browse')render();
     if(updateHistory)history.pushState(null,'','#'+(hash||'prize-browser'));
     if(view!=='browse'&&hash){const target=document.getElementById(hash);target?.scrollIntoView({block:'start',behavior:'instant'});}
     return true;

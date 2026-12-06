@@ -75,7 +75,7 @@
   .prize-layout .staff-landing{padding:.65rem 0 .2rem}
   .prize-layout .staff-landing>.eyebrow,.prize-layout .staff-landing>p:last-child{display:none}
   .prize-layout .staff-landing h1{font-size:1.75rem;margin:.3rem 0 .7rem}
-  .prize-layout .staff-hub-tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.3rem;margin:.2rem 0 1rem}
+  .prize-layout .staff-hub-tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.3rem;margin:.2rem 0 1rem}
   .prize-layout .staff-hub-tile{font-size:.875rem;padding:.4rem .25rem;border-radius:.65rem}
   .prize-label{display:none}.prize-short{display:inline}
   .prize-browser-heading h2{font-size:1.15rem}
