@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-06",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -64,7 +64,7 @@
       "ticketPrice": 2,
       "pairPrice": null,
       "estimatedValue": 100,
-      "drawAt": null,
+      "drawAt": "2026-12-12T15:30:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "#raffle-10-payment",
       "imageUrl": "assets/prizes/12-days-of-beauty.webp",
@@ -73,8 +73,7 @@
         "cashapp",
         "venmo",
         "cash"
-      ],
-      "displayWeek": "1"
+      ]
     },
     {
       "id": "home-sweet-stock-up",
