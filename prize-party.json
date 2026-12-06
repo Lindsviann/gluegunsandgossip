@@ -36,7 +36,27 @@
     "winner": null,
     "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
   },
-  "freeDrawings": [],
+  "freeDrawings": [
+    {
+      "id": "funny-bone-comedy-night",
+      "letter": "A",
+      "title": "Funny Bone Comedy Night",
+      "status": "open",
+      "drawAt": "2026-12-11T15:30:00-06:00",
+      "staffOnly": true,
+      "entryUrl": "enter.html"
+    },
+    {
+      "id": "kc-wheel-pennway-putt",
+      "letter": "B",
+      "title": "KC Wheel + Pennway Putt",
+      "status": "open",
+      "drawAt": null,
+      "staffOnly": true,
+      "entryUrl": "enter.html",
+      "prize": "4 KC Wheel admissions + 4 Pennway Putt admissions"
+    }
+  ],
   "raffles": [
     {
       "id": "cozy-night-in-tv-tumbler",
@@ -47,7 +67,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-12-payment",
+      "entryUrl": "enter.html",
       "imageUrl": "assets/prizes/raffle-12-tv-tumbler-flyer.webp",
       "flyerUrl": "assets/prizes/raffle-12-tv-tumbler-flyer.webp",
       "paymentMethods": [
@@ -66,7 +86,7 @@
       "estimatedValue": 100,
       "drawAt": "2026-12-11T15:30:00-06:00",
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-10-payment",
+      "entryUrl": "enter.html",
       "imageUrl": "assets/prizes/12-days-of-beauty.webp",
       "flyerUrl": "assets/prizes/raffle-10-beauty-flyer.webp",
       "paymentMethods": [
@@ -84,7 +104,7 @@
       "pairPrice": 5,
       "drawAt": "2026-12-06T19:00:00-06:00",
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-3-payment",
+      "entryUrl": "enter.html",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -100,7 +120,7 @@
       "pairPrice": 5,
       "drawAt": "2026-12-06T19:00:00-06:00",
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-4-payment",
+      "entryUrl": "enter.html",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -116,7 +136,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-5-payment",
+      "entryUrl": "enter.html",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -132,7 +152,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-6-payment",
+      "entryUrl": "enter.html",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -148,7 +168,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-7-payment",
+      "entryUrl": "enter.html",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -164,7 +184,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-8-payment",
+      "entryUrl": "enter.html",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -180,7 +200,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "#raffle-9-payment",
+      "entryUrl": "enter.html",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -204,18 +224,6 @@
       "closeAt": "2026-12-06T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "bidUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/#christmas-eve-emergency-kit",
-      "bidReview": "live",
-      "winner": null,
-      "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
-    },
-    {
-      "id": "kc-family-memory-maker",
-      "title": "KC Family Memory Maker",
-      "openingBid": 40,
-      "bidIncrement": 5,
-      "closeAt": "2026-12-06T19:00:00-06:00",
-      "timeZone": "America/Chicago",
-      "bidUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/#kc-family-memory-maker",
       "bidReview": "live",
       "winner": null,
       "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
@@ -246,5 +254,10 @@
       "status": "completed",
       "winner": "J Kaelyn Routh"
     }
-  ]
+  ],
+  "checkoutUrl": "enter.html",
+  "pricing": {
+    "mixThreeDollarRaffles": true,
+    "pairCents": 500
+  }
 }

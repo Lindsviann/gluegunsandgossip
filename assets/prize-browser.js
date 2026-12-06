@@ -43,8 +43,8 @@
   const root = make('section', {id:'prize-browser',class:'prize-browser','aria-labelledby':'prize-browser-heading','data-hub-view':'browse'});
   const heading = make('div', {class:'prize-browser-heading'});
   const headingCopy = make('div');
-  headingCopy.append(make('h2', {id:'prize-browser-heading'}, 'Choose your December prizes'), make('p', {}, 'Choose a week. Tap a prize for details and entry options.'));
-  heading.append(headingCopy);root.append(heading);
+  headingCopy.append(make('h2', {id:'prize-browser-heading'}, 'Choose your December prizes'), make('p', {}, 'Choose a week to browse. Use Enter & Pay for raffle tickets and optional free drawings.'));
+  heading.append(headingCopy,make('a',{class:'button button-gold',href:'enter.html'},'Enter & Pay'));root.append(heading);
   const tabList = make('div', {class:'prize-week-tabs',role:'tablist','aria-label':'Choose a December drawing week'});
   const weekButtons = new Map();
   weeks.forEach(week => {
@@ -95,10 +95,10 @@
   }
   const items=collection.map(({card,kind})=>{
     const number=card.dataset.raffleNumber;
-    const saved=(schedule.raffles||[]).find(raffle=>raffle.id===card.id);
+    const saved=[...(schedule.raffles||[]),...(schedule.freeDrawings||[])].find(prize=>prize.id===card.id);
     const date=card.dataset.close || card.querySelector('.timed-entry[data-close]')?.dataset.close || card.querySelector('time[datetime]')?.getAttribute('datetime') || saved?.drawAt || null;
-    const title=card.querySelector('h3').textContent.trim().replace(/^#\d+\s*·\s*/,'').replace(/^🎤\s*/, '');
-    const typeLabel=kind==='raffle'?'Raffle #'+number:kind==='auction'?'Silent auction':'Free · Staff only';
+    const title=card.querySelector('h3').textContent.trim().replace(/^#\d+\s*·\s*/,'').replace(/^🎤\s*/, '').replace(/^[A-Z]\s*·\s*/, '');
+    const typeLabel=kind==='raffle'?'Raffle #'+number:kind==='auction'?'Silent auction':'Free drawing '+(card.dataset.freeLetter||'')+' · Staff only';
     const li=make('li');
     const trigger=make('button',{type:'button',class:'prize-tile','data-kind':kind,'data-prize-id':card.id,'aria-label':'View '+typeLabel+': '+title,'aria-haspopup':'dialog'});
     const photo=make('span',{class:'prize-thumb','aria-hidden':'true'});
@@ -113,7 +113,7 @@
     const badge=make('span',{class:'prize-badge'},typeLabel);
     const price=make('span',{class:'prize-tile-price'},kind==='free'?'Free entry · No purchase required':card.querySelector('.bundle-status')?.textContent.trim()||'See prize details');
     const dateText=make('span',{class:'prize-tile-date'});
-    const action=make('span',{class:'prize-tile-action'},kind==='auction'?'View prize & bid':kind==='free'?'View & enter free':'View prize & enter');
+    const action=make('span',{class:'prize-tile-action'},kind==='auction'?'View prize & bid':kind==='free'?'View free drawing':'View prize & enter');
     copy.append(badge,make('span',{class:'prize-tile-title'},title),price,dateText,action);trigger.append(photo,copy);li.append(trigger);grid.append(li);
     const titleElement=card.querySelector('h3');if(!titleElement.id)titleElement.id='prize-heading-'+card.id;
     const dialog=make('dialog',{class:'prize-details','aria-labelledby':titleElement.id,'data-prize-dialog':card.id});
@@ -177,6 +177,7 @@
   }
   function decodeHash(){try{return decodeURIComponent(location.hash.slice(1));}catch{return '';}}
   function route(hash,updateHistory=false) {
+    if(hash==='kc-family-memory-maker')hash='kc-wheel-pennway-putt';
     const item=items.find(item=>item.id===hash || (hash && item.card.querySelector('[id="'+CSS.escape(hash)+'"]')));
     if(item){openPrize(item,hash,updateHistory);return true;}
     const view=['winners','winner-search'].includes(hash)?'winners':hash==='december-calendar'||calendar.querySelector('[id="'+CSS.escape(hash||'no-target')+'"]')?'calendar':hash==='important-info'||info.querySelector('[id="'+CSS.escape(hash||'no-target')+'"]')?'info':'browse';
@@ -206,7 +207,7 @@
       const ended=item.card.hasAttribute('data-closed') || (item.date && Date.now()>=Date.parse(item.date)) || (item.kind==='auction'&&/bidding closed/i.test(item.card.querySelector('.tag')?.textContent||''));
       item.trigger.toggleAttribute('data-ended',Boolean(ended));
       item.badge.textContent=item.typeLabel+(ended?' · Closed':'');
-      item.action.textContent=ended?'View prize details':item.kind==='auction'?'View prize & bid':item.kind==='free'?'View & enter free':'View prize & enter';
+      item.action.textContent=ended?'View prize details':item.kind==='auction'?'View prize & bid':item.kind==='free'?'View free drawing':'View prize & enter';
       if(item.kind==='auction'){
         const minimum=item.card.querySelector('[data-next]')?.textContent.trim();
         if(minimum?.startsWith('$'))item.price.textContent='Next minimum bid '+minimum;
