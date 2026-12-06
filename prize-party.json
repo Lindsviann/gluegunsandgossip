@@ -4,7 +4,7 @@
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
     "status": "open",
-    "drawAt": "2026-12-07T15:30:00-06:00",
+    "drawAt": "2026-12-06T19:00:00-06:00",
     "timeZone": "America/Chicago",
     "prize": "Laundry and household essentials basket",
     "winner": null,
@@ -82,7 +82,7 @@
       "status": "open",
       "ticketPrice": 3,
       "pairPrice": 5,
-      "drawAt": "2026-12-07T15:30:00-06:00",
+      "drawAt": "2026-12-06T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "#raffle-3-payment",
       "paymentMethods": [
