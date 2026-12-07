@@ -3,15 +3,25 @@
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
-    "status": "open",
+    "status": "completed",
     "drawAt": "2026-12-06T19:00:00-06:00",
     "timeZone": "America/Chicago",
     "prize": "Laundry and household essentials basket",
-    "winner": null,
+    "winner": {
+      "name": "Kena Ellington",
+      "ticketNumber": 4,
+      "announcedDate": "2026-12-06"
+    },
     "audience": "Tiffany Springs staff",
     "number": 3
   },
   "winners": [
+    {
+      "name": "Amanda Anders",
+      "prize": "Small TV · Cozy Christmas Night In",
+      "ticketNumber": 6,
+      "announcedDate": "2026-12-06"
+    },
     {
       "name": "J Kaelyn Routh",
       "prize": "Squish & Sip · NeeDoh Advent Calendar + mini kids’ Stanley",
@@ -101,7 +111,7 @@
       "id": "home-sweet-stock-up",
       "number": 3,
       "title": "Home Sweet Stock-Up",
-      "status": "open",
+      "status": "completed",
       "ticketPrice": 3,
       "pairPrice": 5,
       "drawAt": "2026-12-06T19:00:00-06:00",
@@ -118,7 +128,7 @@
       "id": "cozy-christmas-night-in",
       "number": 4,
       "title": "Small TV · Cozy Christmas Night In",
-      "status": "open",
+      "status": "completed",
       "ticketPrice": 3,
       "pairPrice": 5,
       "drawAt": "2026-12-06T19:00:00-06:00",
@@ -262,6 +272,20 @@
       "title": "NeeDoh · Squish & Sip",
       "status": "completed",
       "winner": "J Kaelyn Routh"
+    },
+    {
+      "number": 3,
+      "title": "Home Sweet Stock-Up",
+      "status": "completed",
+      "winner": "Kena Ellington",
+      "ticketNumber": 4
+    },
+    {
+      "number": 4,
+      "title": "Small TV · Cozy Christmas Night In",
+      "status": "completed",
+      "winner": "Amanda Anders",
+      "ticketNumber": 6
     }
   ],
   "checkoutUrl": "enter.html",
