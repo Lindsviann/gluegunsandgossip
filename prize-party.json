@@ -85,16 +85,17 @@
       "status": "open",
       "ticketPrice": 1,
       "pairPrice": null,
-      "drawAt": null,
+      "drawAt": "2026-12-13T15:30:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html",
-      "imageUrl": "assets/prizes/hot-wheels-dino-dash-raffle.webp",
-      "flyerUrl": "assets/prizes/hot-wheels-dino-dash-raffle.webp",
+      "imageUrl": "assets/prizes/hot-wheels-dino-dash-green-watch.webp",
+      "flyerUrl": "assets/prizes/hot-wheels-dino-dash-green-watch.webp",
       "paymentMethods": [
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "displayWeek": 2
     },
     {
       "id": "cozy-night-in-tv-tumbler",
@@ -103,7 +104,7 @@
       "status": "open",
       "ticketPrice": 2,
       "pairPrice": null,
-      "drawAt": null,
+      "drawAt": "2026-12-13T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html",
       "imageUrl": "assets/prizes/raffle-12-tv-tumbler-flyer.webp",
@@ -176,7 +177,7 @@
       "status": "open",
       "ticketPrice": 2,
       "pairPrice": null,
-      "drawAt": null,
+      "drawAt": "2026-12-12T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html",
       "paymentMethods": [
@@ -184,7 +185,9 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 2
+      "displayWeek": 2,
+      "imageUrl": "assets/prizes/toys-mcdonalds-pink-watch.webp",
+      "flyerUrl": "assets/prizes/toys-mcdonalds-pink-watch.webp"
     },
     {
       "id": "makeup-and-camera",
@@ -227,7 +230,7 @@
       "status": "open",
       "ticketPrice": 2,
       "pairPrice": null,
-      "drawAt": null,
+      "drawAt": "2026-12-14T15:30:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html",
       "paymentMethods": [
