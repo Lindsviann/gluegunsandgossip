@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-08",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -65,6 +65,16 @@
       "staffOnly": true,
       "entryUrl": "enter.html",
       "prize": "4 KC Wheel admissions + 4 Pennway Putt admissions"
+    },
+    {
+      "id": "winter-magic-drive-through-lights",
+      "letter": "C",
+      "title": "Winter Magic Drive-Through Lights",
+      "status": "open",
+      "drawAt": null,
+      "staffOnly": true,
+      "entryUrl": "enter.html",
+      "prize": "One vehicle pass for Winter Magic at Platte Purchase Park"
     }
   ],
   "raffles": [
