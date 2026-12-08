@@ -79,6 +79,24 @@
   ],
   "raffles": [
     {
+      "id": "hot-wheels-dino-dash",
+      "number": 13,
+      "title": "Hot Wheels Dino Dash Bundle",
+      "status": "open",
+      "ticketPrice": 1,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html",
+      "imageUrl": "assets/prizes/hot-wheels-dino-dash-raffle.webp",
+      "flyerUrl": "assets/prizes/hot-wheels-dino-dash-raffle.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
+    },
+    {
       "id": "cozy-night-in-tv-tumbler",
       "number": 12,
       "title": "Cozy Night In · TV & Tumbler",
