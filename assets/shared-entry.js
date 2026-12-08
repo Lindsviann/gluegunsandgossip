@@ -2,6 +2,27 @@
   'use strict';
   const API='https://tsr-live-auctions.lindsviann.chatgpt.site';
   const $=id=>document.getElementById(id),money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
+  const freeChoice = new URLSearchParams(window.location.search).get('free');
+  const freeEntry = freeChoice !== null;
+  if (freeEntry) {
+    document.title = 'Free Staff Drawing Entry | Glue Guns & Gossip';
+    $('entry-eyebrow').textContent = 'Tiffany Springs Rehab';
+    $('entry-heading').textContent = 'Enter a free staff drawing';
+    $('entry-intro').textContent = 'Choose a drawing and tell us how to reach you if you win.';
+    $('entry-prizes-link').href = 'current-drawings.html#free-drawings';
+    $('entry-prizes-link').textContent = 'View free prizes';
+    $('entry-alternative-link').href = 'enter.html';
+    $('entry-alternative-link').textContent = 'Get raffle tickets';
+    $('raffle-ticket-section').hidden = true;
+    $('early-entry-section').hidden = true;
+    $('payment-choice-fields').hidden = true;
+    $('verification-note').hidden = true;
+    $('free-opt-in-control').hidden = true;
+    $('free-opt-in').value = 'yes';
+    $('free-entry-heading').textContent = '1. Choose a drawing';
+    $('entry-details-heading').textContent = '2. Your details';
+    $('checkout-total-label').textContent = 'Entry cost:';
+  }
   let catalog,attempt=null,busy=false,finished=false,rows=[];
   const open=item=>item.open && (!item.closeAt||Date.now()<Date.parse(item.closeAt));
   const promotion=()=>catalog?.promotion && Date.now()>=Date.parse(catalog.promotion.startsAt)&&Date.now()<Date.parse(catalog.promotion.endsAt)?catalog.promotion:null;
@@ -14,7 +35,7 @@
     let expired=false;for(const row of rows){if(!open(row.raffle)&&!row.input.disabled){expired ||= Number(row.input.value)>0;row.input.value='0';row.input.disabled=true;row.element.classList.add('closed');row.detail.textContent='Entries closed';}}
     if(expired){$('entry-message').textContent='A drawing has closed. Its tickets were removed; please review your choices.';result=totals();}
     $('entry-total').textContent=money(result.cents);$('checkout-total').textContent=money(result.cents);$('ticket-summary').textContent=result.count+' raffle ticket'+(result.count===1?'':'s')+(result.advance?' + 1 early-bird entry':'')+' · $3 tickets mix and match at 2 for $5.';
-    $('early-entry-section').hidden=!catalog.earlyBird;$('advance-opt-in').disabled=!result.count;
+    $('early-entry-section').hidden=freeEntry||!catalog.earlyBird;$('advance-opt-in').disabled=!result.count;
     if(!result.count){$('advance-opt-in').checked=false;$('advance-category').value='';}
     const advanceVisible=Boolean(result.count&&$('advance-opt-in').checked&&catalog.earlyBird);$('advance-choice-fields').hidden=!advanceVisible;$('advance-category').required=advanceVisible;
     if(!advanceVisible)$('advance-category').value='';
@@ -28,8 +49,16 @@
     for(const option of $('bonus-basket').options){if(option.value)option.disabled=!catalog.raffles.some(r=>r.number===Number(option.value)&&open(r));}
     for(const option of $('free-letter').options){if(option.value)option.disabled=!catalog.freeDrawings.some(r=>r.letter===option.value&&open(r));}
   }
-  function makeRows(){for(const raffle of catalog.raffles){const element=document.createElement('div');element.className='raffle-choice';const label=document.createElement('label');label.htmlFor='quantity-'+raffle.number;label.textContent='#'+raffle.number+' · '+raffle.title;const detail=document.createElement('small');detail.textContent=raffle.cents===300?'$3 each · any two $3 tickets for $5':money(raffle.cents)+' per ticket';label.append(detail);const input=document.createElement('input');Object.assign(input,{id:label.htmlFor,type:'number',min:'0',max:'100',step:'1',value:'0'});input.setAttribute('aria-label','Tickets for raffle '+raffle.number+': '+raffle.title);input.inputMode='numeric';input.addEventListener('input',refresh);element.append(label,input);$('raffle-choices').append(element);rows.push({raffle,input,element,detail});if(!open(raffle)){input.disabled=true;element.classList.add('closed');detail.textContent='Entries closed';}}
+  function makeRows(){for(const raffle of freeEntry ? [] : catalog.raffles){const element=document.createElement('div');element.className='raffle-choice';const label=document.createElement('label');label.htmlFor='quantity-'+raffle.number;label.textContent='#'+raffle.number+' · '+raffle.title;const detail=document.createElement('small');detail.textContent=raffle.cents===300?'$3 each · any two $3 tickets for $5':money(raffle.cents)+' per ticket';label.append(detail);const input=document.createElement('input');Object.assign(input,{id:label.htmlFor,type:'number',min:'0',max:'100',step:'1',value:'0'});input.setAttribute('aria-label','Tickets for raffle '+raffle.number+': '+raffle.title);input.inputMode='numeric';input.addEventListener('input',refresh);element.append(label,input);$('raffle-choices').append(element);rows.push({raffle,input,element,detail});if(!open(raffle)){input.disabled=true;element.classList.add('closed');detail.textContent='Entries closed';}}
     selectOptions($('advance-category'),(catalog.earlyBird?.categories||[]).map(c=>({value:c.id,label:c.label})),'Choose a category');selectOptions($('bonus-basket'),catalog.raffles.filter(open).map(r=>({value:r.number,label:'#'+r.number+' · '+r.title})),'Choose a basket');selectOptions($('free-letter'),catalog.freeDrawings.filter(open).map(f=>({value:f.letter,label:f.letter+' · '+f.title})),'Choose a drawing');
+    if (freeEntry) {
+      const requested = freeChoice.toUpperCase();
+      const drawing = catalog.freeDrawings.find(item => item.letter === requested);
+      if (drawing && open(drawing)) $('free-letter').value = requested;
+      if (drawing && !open(drawing)) {
+        $('entry-message').textContent = 'That drawing has closed. You can choose an open drawing above.';
+      }
+    }
   }
   function showReceipt(data){finished=true;$('shared-entry-form').hidden=true;$('entry-receipt').hidden=false;$('receipt-heading').textContent=data.reference;$('receipt-copy').textContent=data.totalCents?'Your choices are saved. Complete one payment below; paid tickets and bonus entries remain pending until verified.':'Your free drawing entry is recorded. No payment is needed.';$('receipt-payment').hidden=!data.totalCents;$('receipt-total').textContent=money(data.totalCents);$('payment-note').value=data.paymentNote;$('receipt-free').textContent=data.freeLetter?'Free drawing '+data.freeLetter+': your entry is recorded. One entry per staff member per drawing; existing entries stay valid.':'';$('receipt-bonus').textContent=data.bonusCount?data.bonusCount+' bonus entr'+(data.bonusCount===1?'y':'ies')+' for basket #'+data.bonusBasket+', pending payment verification.':'';$('receipt-advance').textContent=data.advanceEntry?'Early-bird: 1 entry in the next '+data.advanceEntry.label+' basket ('+money(data.advanceEntry.priceCents)+'), reserved after payment verification. Your current drawing result does not affect this future entry.':'';$('entry-receipt').focus();$('entry-receipt').scrollIntoView({block:'start'});}
   $('shared-entry-form').addEventListener('submit',async event=>{

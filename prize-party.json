@@ -54,7 +54,7 @@
       "status": "open",
       "drawAt": "2026-12-11T15:30:00-06:00",
       "staffOnly": true,
-      "entryUrl": "enter.html"
+      "entryUrl": "enter.html?free=A"
     },
     {
       "id": "kc-wheel-pennway-putt",
@@ -63,7 +63,7 @@
       "status": "open",
       "drawAt": null,
       "staffOnly": true,
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?free=B",
       "prize": "4 KC Wheel admissions + 4 Pennway Putt admissions"
     },
     {
@@ -73,7 +73,7 @@
       "status": "open",
       "drawAt": null,
       "staffOnly": true,
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?free=C",
       "prize": "One vehicle pass for Winter Magic at Platte Purchase Park"
     }
   ],
