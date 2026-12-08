@@ -2,7 +2,8 @@
   'use strict';
   const API='https://tsr-live-auctions.lindsviann.chatgpt.site';
   const $=id=>document.getElementById(id),money=cents=>new Intl.NumberFormat('en-US',{style:'currency',currency:'USD'}).format(cents/100);
-  const freeChoice = new URLSearchParams(window.location.search).get('free');
+  const linkOptions = new URLSearchParams(window.location.search);
+  const freeChoice = linkOptions.get('free');
   const freeEntry = freeChoice !== null;
   if (freeEntry) {
     document.title = 'Free Staff Drawing Entry | Glue Guns & Gossip';
@@ -72,5 +73,23 @@
   });
   $('copy-payment-note').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('payment-note').value);$('copy-status').textContent='Payment note copied.';}catch{$('payment-note').focus();$('payment-note').select();$('copy-status').textContent='Select and copy the payment note above.';}});
   ['free-opt-in','free-letter','bonus-basket','advance-opt-in','advance-category'].forEach(id=>$(id).addEventListener('change',refresh));
-  (async()=>{try{const response=await fetch(API+'/api/entry-options',{cache:'no-store'});if(!response.ok)throw Error();catalog=await response.json();makeRows();$('entry-loading').hidden=true;$('shared-entry-form').hidden=false;refresh();setInterval(refresh,15000);}catch{$('entry-loading').textContent='Current entry options could not load. Please refresh, or see Lindsey or Pricilla at the 100 or 200 Unit office.';}})();
+  (async () => {
+    try {
+      const response = await fetch(API + '/api/entry-options', { cache: 'no-store' });
+      if (!response.ok) throw Error();
+      catalog = await response.json();
+      makeRows();
+
+      const linkedNumber = linkOptions.get('raffle');
+      const linkedRaffle = rows.find(({ raffle }) => String(raffle.number) === linkedNumber && open(raffle));
+      if (linkedRaffle) linkedRaffle.input.value = '1';
+
+      $('entry-loading').hidden = true;
+      $('shared-entry-form').hidden = false;
+      refresh();
+      setInterval(refresh, 15000);
+    } catch {
+      $('entry-loading').textContent = 'Current entry options could not load. Please refresh, or see Lindsey or Pricilla at the 100 or 200 Unit office.';
+    }
+  })();
 })();
