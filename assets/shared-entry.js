@@ -5,6 +5,14 @@
   const linkOptions = new URLSearchParams(window.location.search);
   const freeChoice = linkOptions.get('free');
   const freeEntry = freeChoice !== null;
+  const giftNotice = $('raffle-entry-gift');
+  function updateEntryGift() {
+    if (!giftNotice) return;
+    const now = Date.now();
+    const active = now >= Date.parse(giftNotice.dataset.starts) && now < Date.parse(giftNotice.dataset.ends);
+    giftNotice.hidden = freeEntry || !active;
+  }
+  updateEntryGift();
   if (freeEntry) {
     document.title = 'Free Staff Drawing Entry | Glue Guns & Gossip';
     $('entry-eyebrow').textContent = 'Tiffany Springs Rehab';
@@ -31,6 +39,7 @@
   function selection(){return rows.filter(({raffle,input})=>open(raffle)&&Number(input.value)>0).map(({raffle,input})=>({number:raffle.number,quantity:Number(input.value)}));}
   function totals(){let pairs=0,cents=0,count=0;for(const item of selection()){const r=catalog.raffles.find(r=>r.number===item.number);if(!Number.isSafeInteger(item.quantity)||item.quantity<1||item.quantity>100)throw Error('Use whole ticket quantities from 0 to 100.');count+=item.quantity;if(r.cents===300)pairs+=item.quantity;else cents+=r.cents*item.quantity;}const advance=count>0&&$('advance-opt-in').checked&&catalog.earlyBird?1:0;return {cents:cents+Math.floor(pairs/2)*500+(pairs%2)*300+(advance?catalog.earlyBird.priceCents:0),count,advance,bonus:promotion()?(count+advance)*promotion().bonusPerPaidTicket:0};}
   function refresh(){
+    updateEntryGift();
     if(!catalog||finished)return;
     let result;try{result=totals();}catch(error){$('entry-message').textContent=error.message;$('entry-submit').disabled=true;return;}
     let expired=false;for(const row of rows){if(!open(row.raffle)&&!row.input.disabled){expired ||= Number(row.input.value)>0;row.input.value='0';row.input.disabled=true;row.element.classList.add('closed');row.detail.textContent='Entries closed';}}

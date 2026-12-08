@@ -9,6 +9,7 @@
   const info = document.getElementById('important-info');
   if (!main || !oldNavigation || !sourceRaffles || !sourceDrawings || !winners || !calendar || !info || !window.HTMLDialogElement) return;
   const schedule = JSON.parse(document.getElementById('prize-party-fallback').textContent);
+  const entryGift = schedule.raffleEntryGift;
   const timeZone = 'America/Chicago';
   const weeks = [
     {id:'1', title:'Week 1', subtitle:'Dec 1–7'},
@@ -44,6 +45,11 @@
   const headingCopy = make('div');
   headingCopy.append(make('h2', {id:'prize-browser-heading'}, 'Choose your December prizes'), make('p', {}, 'Raffles are open now! Browse every prize or choose a featured week, then use Enter & Pay.'));
   heading.append(headingCopy,make('a',{class:'button button-gold',href:'enter.html'},'Enter & Pay'));root.append(heading);
+  const giftNotice = make('p', {id:'raffle-entry-gift',class:'prize-browser-note',hidden:''});
+  if (entryGift) {
+    giftNotice.append(make('strong', {}, entryGift.title + '. '), entryGift.detail + ' ' + entryGift.note);
+  }
+  root.append(giftNotice);
   const tabList = make('div', {class:'prize-week-tabs',role:'tablist','aria-label':'Choose a December drawing week'});
   const weekButtons = new Map();
   weeks.forEach(week => {
@@ -156,6 +162,9 @@
   }
   function render() {
     updateNavigation();
+    const now = Date.now();
+    const giftActive = entryGift && now >= Date.parse(entryGift.startsAt) && now < Date.parse(entryGift.endsAt);
+    giftNotice.hidden = !giftActive || (state.kind !== 'raffle' && state.kind !== 'all');
     weekButtons.forEach((button,key)=>{const selected=key===state.week;button.setAttribute('aria-selected',String(selected));button.tabIndex=selected?0:-1;});
     filterButtons.forEach((button,key)=>button.setAttribute('aria-pressed',String(key===state.kind)));
     panel.setAttribute('aria-labelledby','prize-week-'+state.week);
