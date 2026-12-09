@@ -88,14 +88,31 @@
       "drawAt": "2026-12-13T15:30:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=13",
-      "imageUrl": "assets/prizes/hot-wheels-dino-dash-green-watch.webp",
-      "flyerUrl": "assets/prizes/hot-wheels-dino-dash-green-watch.webp",
+      "imageUrl": "assets/prizes/hot-wheels-dino-dash-raffle.webp",
+      "flyerUrl": "assets/prizes/hot-wheels-dino-dash-raffle.webp",
       "paymentMethods": [
         "cashapp",
         "venmo",
         "cash"
       ],
       "displayWeek": 2
+    },
+    {
+      "id": "gadgets-and-goodies",
+      "number": 11,
+      "title": "Gadgets & Goodies",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html?raffle=11",
+      "imageUrl": "assets/prizes/gadgets-and-goodies.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ]
     },
     {
       "id": "cozy-night-in-tv-tumbler",
