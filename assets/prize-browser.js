@@ -94,7 +94,7 @@
   let openItem=null;
   let activeView='browse';
   function dateLabel(item) {
-    if (!item.date) return item.kind==='auction' ? 'No end date set' : 'Drawing date to be announced';
+    if (!item.date) return item.card.dataset.pendingDraw || (item.kind==='auction' ? 'No end date set' : 'Drawing date to be announced');
     const date=new Date(item.date);
     return new Intl.DateTimeFormat('en-US',{timeZone,weekday:'short',month:'short',day:'numeric'}).format(date)+' · '+new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit'}).format(date)+' Central';
   }

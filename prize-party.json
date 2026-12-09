@@ -87,7 +87,7 @@
       "pairPrice": null,
       "drawAt": "2026-12-13T15:30:00-06:00",
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=13",
       "imageUrl": "assets/prizes/hot-wheels-dino-dash-green-watch.webp",
       "flyerUrl": "assets/prizes/hot-wheels-dino-dash-green-watch.webp",
       "paymentMethods": [
@@ -104,9 +104,9 @@
       "status": "open",
       "ticketPrice": 2,
       "pairPrice": null,
-      "drawAt": "2026-12-13T19:00:00-06:00",
+      "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=12",
       "imageUrl": "assets/prizes/raffle-12-tv-tumbler-flyer.webp",
       "flyerUrl": "assets/prizes/raffle-12-tv-tumbler-flyer.webp",
       "paymentMethods": [
@@ -114,7 +114,7 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 2
+      "displayWeek": 4
     },
     {
       "id": "beauty-bundle",
@@ -126,7 +126,7 @@
       "estimatedValue": 100,
       "drawAt": "2026-12-11T15:30:00-06:00",
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=10",
       "imageUrl": "assets/prizes/12-days-of-beauty.webp",
       "flyerUrl": "assets/prizes/raffle-10-beauty-flyer.webp",
       "paymentMethods": [
@@ -179,7 +179,7 @@
       "pairPrice": null,
       "drawAt": "2026-12-12T19:00:00-06:00",
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=5",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -198,7 +198,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=6",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -215,7 +215,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=7",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -232,7 +232,7 @@
       "pairPrice": null,
       "drawAt": "2026-12-14T15:30:00-06:00",
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=8",
       "paymentMethods": [
         "cashapp",
         "venmo",
@@ -249,7 +249,7 @@
       "pairPrice": null,
       "drawAt": null,
       "timeZone": "America/Chicago",
-      "entryUrl": "enter.html",
+      "entryUrl": "enter.html?raffle=9",
       "paymentMethods": [
         "cashapp",
         "venmo",
