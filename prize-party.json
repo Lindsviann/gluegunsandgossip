@@ -85,7 +85,7 @@
       "status": "open",
       "ticketPrice": 1,
       "pairPrice": null,
-      "drawAt": null,
+      "drawAt": "2026-12-11T15:30:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=14",
       "imageUrl": "assets/prizes/cookies-beauty-sips.webp",
