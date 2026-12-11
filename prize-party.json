@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-08",
+  "updatedAt": "2026-12-11",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -78,6 +78,24 @@
     }
   ],
   "raffles": [
+    {
+      "id": "cookies-beauty-sips",
+      "number": 14,
+      "title": "Cookies, Beauty & Sips",
+      "status": "open",
+      "ticketPrice": 1,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html?raffle=14",
+      "imageUrl": "assets/prizes/cookies-beauty-sips.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ],
+      "displayWeek": 2
+    },
     {
       "id": "hot-wheels-dino-dash",
       "number": 13,
