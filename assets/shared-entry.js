@@ -16,8 +16,8 @@
   if (freeEntry) {
     document.title = 'Free Staff Drawing Entry | Glue Guns & Gossip';
     $('entry-eyebrow').textContent = 'Tiffany Springs Rehab';
-    $('entry-heading').textContent = 'Enter a free staff drawing';
-    $('entry-intro').textContent = 'Choose a drawing and tell us how to reach you if you win.';
+    $('entry-heading').textContent = 'Enter free staff drawings';
+    $('entry-intro').textContent = 'Choose one or all open drawings and tell us how to reach you if you win.';
     $('entry-prizes-link').href = 'current-drawings.html#free-drawings';
     $('entry-prizes-link').textContent = 'View free prizes';
     $('entry-alternative-link').href = 'enter.html';
@@ -28,7 +28,7 @@
     $('verification-note').hidden = true;
     $('free-opt-in-control').hidden = true;
     $('free-opt-in').value = 'yes';
-    $('free-entry-heading').textContent = '1. Choose a drawing';
+    $('free-entry-heading').textContent = '1. Choose free drawings';
     $('entry-details-heading').textContent = '2. Your details';
     $('checkout-total-label').textContent = 'Entry cost:';
   }
@@ -54,13 +54,17 @@
     if(!bonusVisible)$('bonus-basket').value='';
     else{const p=promotion(),end=new Date(p.endsAt);end.setMinutes(end.getMinutes()-1);$('promotion-copy').textContent='One free bonus entry per paid ticket. Ends '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(end)+' Central. Bonus entries are confirmed after payment. A paid early-bird entry counts toward this promotion too.';$('bonus-summary').textContent=result.bonus+' bonus entr'+(result.bonus===1?'y':'ies')+' in the basket you choose.';}
     const yes=$('free-opt-in').value==='yes';$('free-choice-fields').hidden=!yes;$('free-letter').required=yes;$('staff-confirmation').required=yes;
-    $('payment-choice-fields').hidden=!result.count;$('entry-submit').textContent=result.count?'Save choices & continue to payment':'Save my free drawing entry';$('verification-note').hidden=!result.count;
+    $('payment-choice-fields').hidden=!result.count;$('entry-submit').textContent=result.count?'Save choices & continue to payment':'Save my free entries';$('verification-note').hidden=!result.count;
     $('entry-submit').disabled=busy;
     for(const option of $('bonus-basket').options){if(option.value)option.disabled=!catalog.raffles.some(r=>r.number===Number(option.value)&&open(r));}
-    for(const option of $('free-letter').options){if(option.value)option.disabled=!catalog.freeDrawings.some(r=>r.letter===option.value&&open(r));}
+    for(const option of $('free-letter').options){
+      if(!option.value) continue;
+      option.disabled=!catalog.freeDrawings.some(r=>open(r)&&(option.value==='ALL'||r.letter===option.value));
+      if(option.disabled && option.selected) $('free-letter').value='';
+    }
   }
   function makeRows(){for(const raffle of freeEntry ? [] : catalog.raffles){const element=document.createElement('div');element.className='raffle-choice';const label=document.createElement('label');label.htmlFor='quantity-'+raffle.number;label.textContent='#'+raffle.number+' · '+raffle.title;const detail=document.createElement('small');detail.textContent=raffle.cents===300?'$3 each · any two $3 tickets for $5':money(raffle.cents)+' per ticket';label.append(detail);const input=document.createElement('input');Object.assign(input,{id:label.htmlFor,type:'number',min:'0',max:'100',step:'1',value:'0'});input.setAttribute('aria-label','Tickets for raffle '+raffle.number+': '+raffle.title);input.inputMode='numeric';input.addEventListener('input',refresh);element.append(label,input);$('raffle-choices').append(element);rows.push({raffle,input,element,detail});if(!open(raffle)){input.disabled=true;element.classList.add('closed');detail.textContent='Entries closed';}}
-    selectOptions($('advance-category'),(catalog.earlyBird?.categories||[]).map(c=>({value:c.id,label:c.label})),'Choose a category');selectOptions($('bonus-basket'),catalog.raffles.filter(open).map(r=>({value:r.number,label:'#'+r.number+' · '+r.title})),'Choose a basket');selectOptions($('free-letter'),catalog.freeDrawings.filter(open).map(f=>({value:f.letter,label:f.letter+' · '+f.title})),'Choose a drawing');
+    selectOptions($('advance-category'),(catalog.earlyBird?.categories||[]).map(c=>({value:c.id,label:c.label})),'Choose a category');selectOptions($('bonus-basket'),catalog.raffles.filter(open).map(r=>({value:r.number,label:'#'+r.number+' · '+r.title})),'Choose a basket');selectOptions($('free-letter'),[{value:'ALL',label:'All free drawings'}, ...catalog.freeDrawings.filter(open).map(f=>({value:f.letter,label:f.letter+' · '+f.title}))],'Choose a drawing');
     if (freeEntry) {
       const requested = freeChoice.toUpperCase();
       const drawing = catalog.freeDrawings.find(item => item.letter === requested);
@@ -70,14 +74,44 @@
       }
     }
   }
-  function showReceipt(data){finished=true;$('shared-entry-form').hidden=true;$('entry-receipt').hidden=false;$('receipt-heading').textContent=data.reference;$('receipt-copy').textContent=data.totalCents?'Your choices are saved. Complete one payment below; paid tickets and bonus entries remain pending until verified.':'Your free drawing entry is recorded. No payment is needed.';$('receipt-payment').hidden=!data.totalCents;$('receipt-total').textContent=money(data.totalCents);$('payment-note').value=data.paymentNote;$('receipt-free').textContent=data.freeLetter?'Free drawing '+data.freeLetter+': your entry is recorded. One entry per staff member per drawing; existing entries stay valid.':'';$('receipt-bonus').textContent=data.bonusCount?data.bonusCount+' bonus entr'+(data.bonusCount===1?'y':'ies')+' for basket #'+data.bonusBasket+', pending payment verification.':'';$('receipt-advance').textContent=data.advanceEntry?'Early-bird: 1 entry in the next '+data.advanceEntry.label+' basket ('+money(data.advanceEntry.priceCents)+'), reserved after payment verification. Your current drawing result does not affect this future entry.':'';$('entry-receipt').focus();$('entry-receipt').scrollIntoView({block:'start'});}
+  function showReceipt(data){finished=true;$('shared-entry-form').hidden=true;$('entry-receipt').hidden=false;$('receipt-heading').textContent=data.reference;$('receipt-copy').textContent=data.totalCents?'Your choices are saved. Complete one payment below; paid tickets and bonus entries remain pending until verified.':'Your free entries are saved. No payment is needed.';$('receipt-payment').hidden=!data.totalCents;$('receipt-total').textContent=money(data.totalCents);$('payment-note').value=data.paymentNote;$('receipt-free').textContent=data.freeLetter?'Free drawings entered: '+data.freeLetter+'. One entry per staff member per drawing. Existing entries stay valid.':'';$('receipt-bonus').textContent=data.bonusCount?data.bonusCount+' bonus entr'+(data.bonusCount===1?'y':'ies')+' for basket #'+data.bonusBasket+', pending payment verification.':'';$('receipt-advance').textContent=data.advanceEntry?'Early-bird: 1 entry in the next '+data.advanceEntry.label+' basket ('+money(data.advanceEntry.priceCents)+'), reserved after payment verification. Your current drawing result does not affect this future entry.':'';$('entry-receipt').focus();$('entry-receipt').scrollIntoView({block:'start'});}
   $('shared-entry-form').addEventListener('submit',async event=>{
     event.preventDefault();if(busy||!catalog)return;refresh();if(!$('shared-entry-form').reportValidity())return;
     try{
       const t=totals(),yes=$('free-opt-in').value==='yes',details={name:$('entry-name').value.trim(),email:$('entry-email').value.trim(),phone:$('entry-phone').value.trim(),items:selection(),bonusBasket:t.bonus?Number($('bonus-basket').value):null,freeLetter:yes?$('free-letter').value:null,staff:yes&&$('staff-confirmation').checked,paymentMethod:t.count?$('payment-method').value:'free',advanceCategory:t.advance?$('advance-category').value:null,website:$('entry-website').value};
       if(!details.email&&!details.phone)throw Error('Please enter an email or phone number.');if(!t.count&&!details.freeLetter)throw Error('Choose raffle tickets or select Yes for a free drawing.');
-      const signature=JSON.stringify(details);if(!attempt||attempt.signature!==signature)attempt={signature,id:crypto.randomUUID()};busy=true;$('entry-submit').disabled=true;$('entry-message').textContent='Saving your choices…';
-      const response=await fetch(API+'/api/entries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...details,requestId:attempt.id})});const data=await response.json();if(!response.ok)throw Error(data.error||'Your entries could not be confirmed. Retry before paying.');showReceipt(data);
+      const letters=yes?catalog.freeDrawings.filter(r=>open(r)&&(details.freeLetter==='ALL'||r.letter===details.freeLetter)).map(r=>r.letter):[null];
+      if(yes&&!letters.length) throw Error('Please choose an open free drawing.');
+      busy=true;
+      $('entry-submit').disabled=true;
+      $('shared-entry-form').inert=true;
+      const saved=[];
+      let receipt;
+      try {
+        // The service accepts one drawing per request. Submit paid items only once, last.
+        for(const [i,freeLetter] of letters.entries()){
+          const last=i===letters.length-1;
+          const request=last?{...details,freeLetter}:{...details,freeLetter,items:[],bonusBasket:null,advanceCategory:null,paymentMethod:'free'};
+          const key=JSON.stringify(request);
+          if(!attempt) attempt=new Map();
+          if(!attempt.has(key)) attempt.set(key,{id:crypto.randomUUID()});
+          const step=attempt.get(key);
+          $('entry-message').textContent='Saving choices '+(i+1)+' of '+letters.length+'…';
+          if(!step.data){
+            const response=await fetch(API+'/api/entries',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...request,requestId:step.id})});
+            const data=await response.json();
+            if(!response.ok) throw Error(data.error||'Please retry before paying.');
+            if(freeLetter && data.freeLetter!==freeLetter) throw Error('Could not confirm drawing '+freeLetter+'. Please retry before paying.');
+            step.data=data;
+          }
+          receipt=step.data;
+          if(freeLetter) saved.push(freeLetter);
+        }
+      } catch(error) {
+        throw Error((saved.length?'Saved '+saved.join(', ')+'. ':'')+'Unable to confirm '+(letters[saved.length]?'drawing '+letters[saved.length]:'your order')+'. '+error.message);
+      } finally { $('shared-entry-form').inert=false; }
+      showReceipt({...receipt,freeLetter:saved.join(', ')});
+
     }catch(error){$('entry-message').textContent=error.message||'Could not save your choices. Please retry before paying.';}finally{busy=false;if(!finished)refresh();}
   });
   $('copy-payment-note').addEventListener('click',async()=>{try{await navigator.clipboard.writeText($('payment-note').value);$('copy-status').textContent='Payment note copied.';}catch{$('payment-note').focus();$('payment-note').select();$('copy-status').textContent='Select and copy the payment note above.';}});
