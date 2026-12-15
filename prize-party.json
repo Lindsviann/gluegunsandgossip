@@ -35,13 +35,13 @@
   ],
   "nextRelease": null,
   "auction": {
-    "id": "christmas-eve-emergency-kit",
-    "title": "Christmas Eve Emergency Wrapping Kit",
-    "openingBid": 20,
+    "id": "little-desk-goose-and-friends",
+    "title": "Little Desk Goose & Friends",
+    "openingBid": 5,
     "bidIncrement": 5,
-    "closeAt": "2026-12-06T19:00:00-06:00",
+    "closeAt": null,
     "timeZone": "America/Chicago",
-    "bidUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/#christmas-eve-emergency-kit",
+    "bidUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/#little-desk-goose-and-friends",
     "bidReview": "live",
     "winner": null,
     "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
@@ -78,6 +78,25 @@
     }
   ],
   "raffles": [
+    {
+      "id": "merry-and-bright-movie-night",
+      "number": 15,
+      "title": "Merry & Bright Movie Night",
+      "status": "open",
+      "ticketPrice": 2,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html?raffle=15",
+      "imageUrl": "assets/prizes/merry-and-bright-movie-night.webp",
+      "flyerUrl": "assets/prizes/merry-and-bright-movie-night.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ],
+      "displayWeek": 3
+    },
     {
       "id": "cookies-beauty-sips",
       "number": 14,
@@ -301,18 +320,6 @@
     }
   ],
   "auctions": [
-    {
-      "id": "christmas-eve-emergency-kit",
-      "title": "Christmas Eve Emergency Wrapping Kit",
-      "openingBid": 20,
-      "bidIncrement": 5,
-      "closeAt": "2026-12-06T19:00:00-06:00",
-      "timeZone": "America/Chicago",
-      "bidUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/#christmas-eve-emergency-kit",
-      "bidReview": "live",
-      "winner": null,
-      "statusUrl": "https://tsr-live-auctions.lindsviann.chatgpt.site/api/auctions"
-    },
     {
       "id": "little-desk-goose-and-friends",
       "title": "Little Desk Goose & Friends",
