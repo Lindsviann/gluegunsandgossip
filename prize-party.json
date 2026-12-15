@@ -332,7 +332,8 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 4
+      "displayWeek": 4,
+      "imageUrl": "assets/prizes/holiday-kitchen-christmas.webp"
     },
     {
       "id": "smart-home-duo",
@@ -349,7 +350,8 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 2
+      "displayWeek": 2,
+      "imageUrl": "assets/prizes/smart-home-duo-christmas.webp"
     },
     {
       "id": "cocoa-and-smores",
