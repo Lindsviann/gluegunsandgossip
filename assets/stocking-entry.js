@@ -42,8 +42,19 @@
   });
   const promotion=()=>catalog?.promotion && Date.now()>=Date.parse(catalog.promotion.startsAt)&&Date.now()<Date.parse(catalog.promotion.endsAt)?catalog.promotion:null;
   function selectOptions(select,items,label){const selected=select.value;select.replaceChildren(new Option(label,''));for(const item of items)select.add(new Option(item.label,String(item.value)));select.value=selected;}
-  function selection(){return rows.filter(({raffle,input})=>open(raffle)&&Number(input.value)>0).map(({raffle,input})=>({number:raffle.number,quantity:Number(input.value)}));}
-  function totals(){let pairs=0,cents=0,count=0;for(const item of selection()){const r=catalog.raffles.find(r=>r.number===item.number);if(!Number.isSafeInteger(item.quantity)||item.quantity<1||item.quantity>100)throw Error('Use whole ticket quantities from 0 to 100.');count+=item.quantity;if(r.cents===300)pairs+=item.quantity;else cents+=r.cents*item.quantity;}const advance=count>0&&$('advance-opt-in').checked&&catalog.earlyBird?1:0;return {cents:cents+Math.floor(pairs/2)*500+(pairs%2)*300+(advance?catalog.earlyBird.priceCents:0),count,advance,bonus:promotion()?(count+advance)*promotion().bonusPerPaidTicket:0};}
+  const all=()=>$('all-five').checked&&!freeEntry;
+  $('all-five').addEventListener('change',refresh);
+  function selection(){return rows.filter(({raffle,input})=>open(raffle)&&(all()||Number(input.value)>0)).map(({raffle,input})=>({number:raffle.number,quantity:Number(input.value)+(all()?1:0)}));}
+  function totals(){
+    let count=0;
+    for(const item of selection()){
+      if(!Number.isSafeInteger(item.quantity)||item.quantity<1||item.quantity>100)throw Error('Use whole ticket quantities.');
+      count+=item.quantity;
+    }
+    const rest=count%15, advance=count>0&&$('advance-opt-in').checked&&catalog.earlyBird?1:0;
+    const cents=all()?1500:1000*Math.floor(count/15)+500*Math.floor(rest/7)+100*(rest%7);
+    return {cents:cents+(advance?catalog.earlyBird.priceCents:0),count,advance,bonus:0};
+  }
   function refresh(){
     updateEntryGift();
     if(!catalog||finished)return; 
@@ -57,7 +68,7 @@
     let result;try{result=totals();}catch(error){$('entry-message').textContent=error.message;$('entry-submit').disabled=true;return;}
     let expired=false;for(const row of rows){if(!open(row.raffle)&&!row.input.disabled){expired ||= Number(row.input.value)>0;row.input.value='0';row.input.disabled=true;row.element.classList.add('closed');row.detail.textContent='Entries closed';}}
     if(expired){$('entry-message').textContent='A drawing has closed. Its tickets were removed; please review your choices.';result=totals();}
-    $('entry-total').textContent=money(result.cents);$('checkout-total').textContent=money(result.cents);$('ticket-summary').textContent=result.count+' raffle ticket'+(result.count===1?'':'s')+(result.advance?' + 1 Mystery Stocking entry':'')+' · $3 tickets mix and match at 2 for $5.';
+    $('entry-total').textContent=money(result.cents);$('checkout-total').textContent=money(result.cents);$('ticket-summary').textContent=result.count+' raffle ticket'+(result.count===1?'':'s')+(result.advance?' + 1 Mystery Stocking entry':'')+'.';
     $('early-entry-section').hidden=freeEntry||!catalog.earlyBird;$('advance-opt-in').disabled=!result.count;
     if(!result.count){$('advance-opt-in').checked=false;$('advance-category').value='';}
     const advanceVisible=Boolean(result.count&&$('advance-opt-in').checked&&catalog.earlyBird);$('advance-choice-fields').hidden=!advanceVisible;$('advance-category').required=advanceVisible;
@@ -68,7 +79,12 @@
     else{const p=promotion(),end=new Date(p.endsAt);end.setMinutes(end.getMinutes()-1);$('promotion-copy').textContent='One free bonus entry per paid ticket. Ends '+new Intl.DateTimeFormat('en-US',{timeZone:'America/Chicago',month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}).format(end)+' Central. Bonus entries are confirmed after payment. A paid Mystery Stocking entry counts toward this promotion too.';$('bonus-summary').textContent=result.bonus+' bonus entr'+(result.bonus===1?'y':'ies')+' in the basket you choose.';}
     const yes=$('free-opt-in').value==='yes';$('free-choice-fields').hidden=!yes;$('staff-confirmation').required=yes;
     $('payment-choice-fields').hidden=!result.count;$('entry-submit').textContent=result.count?'Save choices & continue to payment':'Save my free entries';$('verification-note').hidden=!result.count;
-    $('entry-submit').disabled=busy;
+    const active=rows.filter(row=>open(row.raffle));
+    const left=5+active.length-result.count;
+    for(const row of active)row.detail.textContent=all()?'1 included · Enter extras only':'$1 each · Bundle pricing applies';
+    const hint=result.count%15;
+    $('allocation').textContent=(all()?'1 in each of '+active.length+' raffles. '+(left>0?'Assign '+left+' more extras.':left<0?'Remove '+(-left)+' extras.':'All 5 extras assigned.'):result.count+' selected. '+([5,6].includes(hint)?'Add '+(7-hint)+' more for the $5 pack.':hint>=12?'Add '+(15-hint)+' more to reach 15 for $10.':''))+' Total '+money(result.cents);
+    $('entry-submit').disabled=busy||(all()&&left!==0);
     for(const option of $('bonus-basket').options){if(option.value)option.disabled=!catalog.raffles.some(r=>r.number===Number(option.value)&&open(r));}
     for(const {item,input} of checks){
       input.disabled=!open(item);
@@ -84,7 +100,7 @@
 
 
   }
-  function makeRows(){for(const raffle of freeEntry ? [] : catalog.raffles){const element=document.createElement('div');element.className='raffle-choice';const label=document.createElement('label');label.htmlFor='quantity-'+raffle.number;label.textContent='#'+raffle.number+' · '+raffle.title;const detail=document.createElement('small');detail.textContent=raffle.cents===300?'$3 each · any two $3 tickets for $5':money(raffle.cents)+' per ticket';label.append(detail);const input=document.createElement('input');Object.assign(input,{id:label.htmlFor,type:'number',min:'0',max:'100',step:'1',value:'0'});input.setAttribute('aria-label','Tickets for raffle '+raffle.number+': '+raffle.title);input.inputMode='numeric';input.addEventListener('input',refresh);element.append(label,input);$('raffle-choices').append(element);rows.push({raffle,input,element,detail});if(!open(raffle)){input.disabled=true;element.classList.add('closed');detail.textContent='Entries closed';}}
+  function makeRows(){for(const raffle of freeEntry ? [] : catalog.raffles){const element=document.createElement('div');element.className='raffle-choice';const label=document.createElement('label');label.htmlFor='quantity-'+raffle.number;label.textContent='#'+raffle.number+' · '+raffle.title;const detail=document.createElement('small');detail.textContent=money(raffle.cents)+' per ticket';label.append(detail);const input=document.createElement('input');Object.assign(input,{id:label.htmlFor,type:'number',min:'0',max:'100',step:'1',value:'0'});input.setAttribute('aria-label','Tickets for raffle '+raffle.number+': '+raffle.title);input.inputMode='numeric';input.addEventListener('input',refresh);element.append(label,input);$('raffle-choices').append(element);rows.push({raffle,input,element,detail});if(!open(raffle)){input.disabled=true;element.classList.add('closed');detail.textContent='Entries closed';}}
     selectOptions($('bonus-basket'),catalog.raffles.filter(open).map(r=>({value:r.number,label:'#'+r.number+' · '+r.title})),'Choose a basket');
     for(const item of catalog.freeDrawings.filter(open)){
       const label=document.createElement('label'),input=document.createElement('input');
@@ -105,7 +121,7 @@
   $('shared-entry-form').addEventListener('submit',async event=>{
     event.preventDefault();if(busy||!catalog)return;refresh();if(!$('shared-entry-form').reportValidity())return;
     try{
-      const t=totals(),yes=$('free-opt-in').value==='yes',details={name:$('entry-name').value.trim(),email:$('entry-email').value.trim(),phone:$('entry-phone').value.trim(),items:selection(),bonusBasket:t.bonus?Number($('bonus-basket').value):null,staff:yes&&$('staff-confirmation').checked,paymentMethod:t.count?$('payment-method').value:'free',advanceCategory:t.advance?$('advance-category').value:null,website:$('entry-website').value};
+      const t=totals(),yes=$('free-opt-in').value==='yes',details={name:$('entry-name').value.trim(),email:$('entry-email').value.trim(),phone:$('entry-phone').value.trim(),items:selection(),allPlusFive:all(),expectedCents:t.cents,bonusBasket:t.bonus?Number($('bonus-basket').value):null,staff:yes&&$('staff-confirmation').checked,paymentMethod:t.count?$('payment-method').value:'free',advanceCategory:t.advance?$('advance-category').value:null,website:$('entry-website').value};
       if(!details.email&&!details.phone)throw Error('Please enter an email or phone number.');if(!t.count&&!yes)throw Error('Choose raffle tickets or select Yes for a free drawing.');
       const letters=yes?selectedLetters():[null];
       if(yes&&!letters.length) throw Error('Please choose an open free drawing.');
@@ -118,7 +134,7 @@
         // The service accepts one drawing per request. Submit paid items only once, last.
         for(const [i,freeLetter] of letters.entries()){
           const last=i===letters.length-1;
-          const request=last?{...details,freeLetter}:{...details,freeLetter,items:[],bonusBasket:null,advanceCategory:null,paymentMethod:'free'};
+          const request=last?{...details,freeLetter}:{...details,freeLetter,items:[],allPlusFive:false,expectedCents:0,bonusBasket:null,advanceCategory:null,paymentMethod:'free'};
           const key=JSON.stringify(request);
           if(!attempt) attempt=new Map();
           if(!attempt.has(key)) attempt.set(key,{id:crypto.randomUUID()});
@@ -148,6 +164,7 @@
       const response = await fetch(API + '/api/entry-options', { cache: 'no-store' });
       if (!response.ok) throw Error();
       catalog = await response.json();
+      if(catalog.pricing!=='holiday26')throw Error();
       makeRows();
 
       const linkedNumber = linkOptions.get('raffle');
