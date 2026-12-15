@@ -42,9 +42,9 @@
   });
   const promotion=()=>catalog?.promotion && Date.now()>=Date.parse(catalog.promotion.startsAt)&&Date.now()<Date.parse(catalog.promotion.endsAt)?catalog.promotion:null;
   function selectOptions(select,items,label){const selected=select.value;select.replaceChildren(new Option(label,''));for(const item of items)select.add(new Option(item.label,String(item.value)));select.value=selected;}
-  const all=()=>$('all-five').checked&&!freeEntry;
-  $('all-five').addEventListener('change',refresh);
-  function selection(){return rows.filter(({raffle,input})=>open(raffle)&&(all()||Number(input.value)>0)).map(({raffle,input})=>({number:raffle.number,quantity:Number(input.value)+(all()?1:0)}));}
+  const spreadCount=(n,q)=>{const t=Math.max(n,q);return t%15===14?t+1:t;};
+  const ticketCost=q=>1000*Math.floor(q/15)+500*Math.floor((q%15)/7)+100*((q%15)%7);
+  function selection(){return rows.filter(({raffle,input})=>open(raffle)&&Number(input.value)>0).map(({raffle,input})=>({number:raffle.number,quantity:Number(input.value)}));}
   function totals(){
     let count=0;
     for(const item of selection()){
@@ -52,7 +52,7 @@
       count+=item.quantity;
     }
     const rest=count%15, advance=count>0&&$('advance-opt-in').checked&&catalog.earlyBird?1:0;
-    const cents=all()?1500:1000*Math.floor(count/15)+500*Math.floor(rest/7)+100*(rest%7);
+    const cents=ticketCost(count);
     return {cents:cents+(advance?catalog.earlyBird.priceCents:0),count,advance,bonus:0};
   }
   function refresh(){
@@ -80,11 +80,30 @@
     const yes=$('free-opt-in').value==='yes';$('free-choice-fields').hidden=!yes;$('staff-confirmation').required=yes;
     $('payment-choice-fields').hidden=!result.count;$('entry-submit').textContent=result.count?'Save choices & continue to payment':'Save my free entries';$('verification-note').hidden=!result.count;
     const active=rows.filter(row=>open(row.raffle));
-    const left=5+active.length-result.count;
-    for(const row of active)row.detail.textContent=all()?'1 included · Enter extras only':'$1 each · Bundle pricing applies';
+    if($('spread')){
+      const n=active.length,q=result.count,target=spreadCount(n,q);
+      $('spread').disabled=!n;
+      $('spread-help').textContent=n?'Distribute '+target+' tickets across '+n+' raffles for '+money(ticketCost(target))+'. This replaces your quantities.':'No paid raffles are open.';
+      $('spread').onclick=()=>{
+        const list=active.slice(),first=list.findIndex(row=>Number(row.input.value)>0);
+        if(first>0)list.unshift(...list.splice(first,1));
+        list.forEach((row,i)=>row.input.value=String(Math.floor(target/n)+Number(i<target%n)));
+        refresh();
+      };
+      $('clear-picks').hidden=!q;
+      $('clear-picks').onclick=()=>{rows.forEach(row=>row.input.value='0');refresh();};
+      const oneExtra=n>0&&q===n+1&&active.every(row=>Number(row.input.value)>=1);
+      $('extra-field').hidden=!oneExtra;
+      if(oneExtra){
+        const pick=$('extra-pick');
+        if(pick.options.length!==n)pick.replaceChildren(...active.map(({raffle:r})=>new Option('#'+r.number+' · '+r.title,String(r.number))));
+        pick.value=String(active.find(row=>Number(row.input.value)===2).raffle.number);
+        pick.onchange=()=>{for(const row of active)row.input.value=String(row.raffle.number)===pick.value?'2':'1';refresh();};
+      }
+    }
     const hint=result.count%15;
-    $('allocation').textContent=(all()?'1 in each of '+active.length+' raffles. '+(left>0?'Assign '+left+' more extras.':left<0?'Remove '+(-left)+' extras.':'All 5 extras assigned.'):result.count+' selected. '+([5,6].includes(hint)?'Add '+(7-hint)+' more for the $5 pack.':hint>=12?'Add '+(15-hint)+' more to reach 15 for $10.':''))+' Total '+money(result.cents);
-    $('entry-submit').disabled=busy||(all()&&left!==0);
+    $('allocation').textContent=result.count+' selected. '+([5,6].includes(hint)?'Add '+(7-hint)+' more for the $5 pack.':hint>=12?'Add '+(15-hint)+' more to reach 15 for $10.':'')+' Total '+money(result.cents);
+    $('entry-submit').disabled=busy;
     for(const option of $('bonus-basket').options){if(option.value)option.disabled=!catalog.raffles.some(r=>r.number===Number(option.value)&&open(r));}
     for(const {item,input} of checks){
       input.disabled=!open(item);
@@ -121,7 +140,7 @@
   $('shared-entry-form').addEventListener('submit',async event=>{
     event.preventDefault();if(busy||!catalog)return;refresh();if(!$('shared-entry-form').reportValidity())return;
     try{
-      const t=totals(),yes=$('free-opt-in').value==='yes',details={name:$('entry-name').value.trim(),email:$('entry-email').value.trim(),phone:$('entry-phone').value.trim(),items:selection(),allPlusFive:all(),expectedCents:t.cents,bonusBasket:t.bonus?Number($('bonus-basket').value):null,staff:yes&&$('staff-confirmation').checked,paymentMethod:t.count?$('payment-method').value:'free',advanceCategory:t.advance?$('advance-category').value:null,website:$('entry-website').value};
+      const t=totals(),yes=$('free-opt-in').value==='yes',details={name:$('entry-name').value.trim(),email:$('entry-email').value.trim(),phone:$('entry-phone').value.trim(),items:selection(),expectedCents:t.cents,bonusBasket:t.bonus?Number($('bonus-basket').value):null,staff:yes&&$('staff-confirmation').checked,paymentMethod:t.count?$('payment-method').value:'free',advanceCategory:t.advance?$('advance-category').value:null,website:$('entry-website').value};
       if(!details.email&&!details.phone)throw Error('Please enter an email or phone number.');if(!t.count&&!yes)throw Error('Choose raffle tickets or select Yes for a free drawing.');
       const letters=yes?selectedLetters():[null];
       if(yes&&!letters.length) throw Error('Please choose an open free drawing.');
@@ -134,7 +153,7 @@
         // The service accepts one drawing per request. Submit paid items only once, last.
         for(const [i,freeLetter] of letters.entries()){
           const last=i===letters.length-1;
-          const request=last?{...details,freeLetter}:{...details,freeLetter,items:[],allPlusFive:false,expectedCents:0,bonusBasket:null,advanceCategory:null,paymentMethod:'free'};
+          const request=last?{...details,freeLetter}:{...details,freeLetter,items:[],expectedCents:0,bonusBasket:null,advanceCategory:null,paymentMethod:'free'};
           const key=JSON.stringify(request);
           if(!attempt) attempt=new Map();
           if(!attempt.has(key)) attempt.set(key,{id:crypto.randomUUID()});
