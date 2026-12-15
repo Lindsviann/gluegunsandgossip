@@ -52,7 +52,7 @@
       "letter": "A",
       "title": "Funny Bone Comedy Night",
       "status": "open",
-      "drawAt": "2026-12-14T15:30:00-06:00",
+      "drawAt": null,
       "staffOnly": true,
       "entryUrl": "enter.html?free=A"
     },
@@ -212,7 +212,7 @@
       "status": "open",
       "ticketPrice": 2,
       "pairPrice": null,
-      "drawAt": "2026-12-14T16:00:00-06:00",
+      "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=5",
       "paymentMethods": [
@@ -265,7 +265,7 @@
       "status": "open",
       "ticketPrice": 2,
       "pairPrice": null,
-      "drawAt": "2026-12-14T16:00:00-06:00",
+      "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=8",
       "paymentMethods": [
