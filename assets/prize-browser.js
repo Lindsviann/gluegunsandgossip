@@ -112,7 +112,12 @@
     else if(card.querySelector('img')) {
       const img=card.querySelector('img').cloneNode();img.className='prize-simple-photo';img.removeAttribute('width');img.removeAttribute('height');photo.append(img);
     } else {
-      photo.classList.add('prize-thumb-fallback');photo.append(make('span',{class:'prize-emoji'},'🎤'),make('strong',{},'Funny Bone'),make('span',{},'Comedy Night'));
+      const icons = {A:'🎤', B:'🎡', C:'🎄', D:'🧹', E:'🧗'};
+      const symbol = kind === 'free' ? icons[card.dataset.freeLetter] : null;
+      photo.classList.add('prize-thumb-fallback');
+      const caption = make('strong',{},title);
+      caption.style.cssText = 'display:block;max-width:95%;text-align:center;text-wrap:balance;line-height:1.15;overflow-wrap:anywhere';
+      photo.append(make('span',{class:'prize-emoji'},symbol || '🎁'),caption);
     }
     const copy=make('span',{class:'prize-tile-copy'});
     const badge=make('span',{class:'prize-badge'},typeLabel);
