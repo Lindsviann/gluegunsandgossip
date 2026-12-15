@@ -75,6 +75,24 @@
       "staffOnly": true,
       "entryUrl": "enter.html?free=C",
       "prize": "One vehicle pass for Winter Magic at Platte Purchase Park"
+    },
+    {
+      "id": "lindas-cleaning-prizes",
+      "letter": "D",
+      "title": "Linda’s Cleaning",
+      "status": "open",
+      "drawAt": null,
+      "staffOnly": true,
+      "entryUrl": "enter.html?free=D"
+    },
+    {
+      "id": "rokc-climbing-prize",
+      "letter": "E",
+      "title": "RoKC Climbing Passes",
+      "status": "open",
+      "drawAt": null,
+      "staffOnly": true,
+      "entryUrl": "enter.html?free=E"
     }
   ],
   "raffles": [
