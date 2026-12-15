@@ -79,6 +79,63 @@
   ],
   "raffles": [
     {
+      "id": "papaya-spa-night",
+      "number": 16,
+      "title": "Papaya Spa Night",
+      "status": "open",
+      "ticketPrice": 1,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html?raffle=16",
+      "imageUrl": "assets/prizes/papaya-spa-night.webp",
+      "flyerUrl": "assets/prizes/papaya-spa-night.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ],
+      "displayWeek": 3
+    },
+    {
+      "id": "fresh-face-reset",
+      "number": 17,
+      "title": "Fresh Face Reset",
+      "status": "open",
+      "ticketPrice": 1,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html?raffle=17",
+      "imageUrl": "assets/prizes/fresh-face-reset.webp",
+      "flyerUrl": "assets/prizes/fresh-face-reset.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ],
+      "displayWeek": 3
+    },
+    {
+      "id": "cozy-get-ready-kit",
+      "number": 18,
+      "title": "Cozy Get-Ready Kit",
+      "status": "open",
+      "ticketPrice": 1,
+      "pairPrice": null,
+      "drawAt": null,
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html?raffle=18",
+      "imageUrl": "assets/prizes/cozy-get-ready-kit.webp",
+      "flyerUrl": "assets/prizes/cozy-get-ready-kit.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ],
+      "displayWeek": 3
+    },
+    {
       "id": "merry-and-bright-movie-night",
       "number": 15,
       "title": "Merry & Bright Movie Night",
