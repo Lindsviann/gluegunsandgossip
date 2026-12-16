@@ -64,7 +64,7 @@
     });
     weekButtons.set(week.id,button);tabList.append(button);
   });
-  root.append(tabList, make('p', {class:'prize-browser-note'}, 'All open raffles accept entries now. Weeks organize the prizes; confirmed drawing dates are shown separately. Times Central.'));
+  root.append(tabList, make('p', {class:'prize-browser-note'}, 'Raffles are open with no end date set. Choose any week to browse featured prizes.'));
   const panel = make('div', {id:'prize-week-panel',role:'tabpanel','aria-labelledby':'prize-week-'+state.week,tabindex:'0'});
   const tools = make('div', {class:'prize-tools'});
   const filters = make('div', {class:'prize-type-filters',role:'group','aria-label':'Filter prize type'});
@@ -94,6 +94,7 @@
   let openItem=null;
   let activeView='browse';
   function dateLabel(item) {
+    if (!item.date && item.kind!=='auction') return item.id==='holiday-stock-up'?'Blue Palmer’s set excluded':'No end date set';
     if (!item.date) return item.card.dataset.pendingDraw || (item.kind==='auction' ? 'No end date set' : 'Drawing date to be announced');
     const date=new Date(item.date);
     return new Intl.DateTimeFormat('en-US',{timeZone,weekday:'short',month:'short',day:'numeric'}).format(date)+' · '+new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit'}).format(date)+' Central';

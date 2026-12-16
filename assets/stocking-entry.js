@@ -101,8 +101,8 @@
         pick.onchange=()=>{for(const row of active)row.input.value=String(row.raffle.number)===pick.value?'2':'1';refresh();};
       }
     }
-    const hint=result.count%15;
-    $('allocation').textContent=result.count+' selected. '+([5,6].includes(hint)?'Add '+(7-hint)+' more for the $5 pack.':hint>=12?'Add '+(15-hint)+' more to reach 15 for $10.':'')+' Total '+money(result.cents);
+    const offerHint = catalog.pricing==='winter26three' && result.count%3===2 ? ' · Add one more ticket for $1' : '';
+    $('allocation').textContent=result.count+' selected · Total '+money(result.cents)+offerHint;
     $('entry-submit').disabled=busy;
     for(const option of $('bonus-basket').options){if(option.value)option.disabled=!catalog.raffles.some(r=>r.number===Number(option.value)&&open(r));}
     for(const {item,input} of checks){
@@ -119,7 +119,7 @@
 
 
   }
-  function makeRows(){for(const raffle of freeEntry ? [] : catalog.raffles){const element=document.createElement('div');element.className='raffle-choice';const label=document.createElement('label');label.htmlFor='quantity-'+raffle.number;label.textContent='#'+raffle.number+' · '+raffle.title;const detail=document.createElement('small');detail.textContent=money(raffle.cents)+' per ticket';label.append(detail);const input=document.createElement('input');Object.assign(input,{id:label.htmlFor,type:'number',min:'0',max:'100',step:'1',value:'0'});input.setAttribute('aria-label','Tickets for raffle '+raffle.number+': '+raffle.title);input.inputMode='numeric';input.addEventListener('input',refresh);element.append(label,input);$('raffle-choices').append(element);rows.push({raffle,input,element,detail});if(!open(raffle)){input.disabled=true;element.classList.add('closed');detail.textContent='Entries closed';}}
+  function makeRows(){for(const raffle of freeEntry ? [] : catalog.raffles.filter(open)){const element=document.createElement('div');element.className='raffle-choice';const label=document.createElement('label');label.htmlFor='quantity-'+raffle.number;label.textContent='#'+raffle.number+' · '+raffle.title;const detail=document.createElement('small');detail.textContent=money(raffle.cents)+' per ticket';label.append(detail);const input=document.createElement('input');Object.assign(input,{id:label.htmlFor,type:'number',min:'0',max:'100',step:'1',value:'0'});input.setAttribute('aria-label','Tickets for raffle '+raffle.number+': '+raffle.title);input.inputMode='numeric';input.addEventListener('input',refresh);element.append(label,input);$('raffle-choices').append(element);rows.push({raffle,input,element,detail});if(!open(raffle)){input.disabled=true;element.classList.add('closed');detail.textContent='Entries closed';}}
     selectOptions($('bonus-basket'),catalog.raffles.filter(open).map(r=>({value:r.number,label:'#'+r.number+' · '+r.title})),'Choose a basket');
     for(const item of catalog.freeDrawings.filter(open)){
       const label=document.createElement('label'),input=document.createElement('input');
@@ -189,7 +189,12 @@
 
       const linkedNumber = linkOptions.get('raffle');
       const linkedRaffle = rows.find(({ raffle }) => String(raffle.number) === linkedNumber && open(raffle));
-      if (linkedRaffle) linkedRaffle.input.value = '1';
+      if (linkedRaffle) {
+        linkedRaffle.input.value = '1';
+        $('raffle-choices').prepend(linkedRaffle.element);
+      } else if (linkedNumber && !freeEntry) {
+        $('entry-message').textContent = 'That raffle is unavailable. Choose from the open raffles above.';
+      }
 
       $('entry-loading').hidden = true;
       $('shared-entry-form').hidden = false;

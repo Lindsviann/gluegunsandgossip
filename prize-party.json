@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11",
+  "updatedAt": "2026-12-16",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -97,6 +97,25 @@
   ],
   "raffles": [
     {
+      "number": 21,
+      "id": "holiday-stock-up",
+      "title": "Holiday Refresh Basket",
+      "timeZone": "America/Chicago",
+      "entryUrl": "enter.html?raffle=21",
+      "imageUrl": "assets/prizes/holiday-stock-up-prize.webp",
+      "paymentMethods": [
+        "cashapp",
+        "venmo",
+        "cash"
+      ],
+      "displayWeek": 3,
+      "status": "open",
+      "drawAt": null,
+      "ticketPrice": 2,
+      "bundleQuantity": 3,
+      "bundlePrice": 5
+    },
+    {
       "number": 19,
       "id": "air-fryer-snack-break",
       "title": "Air Fryer Snack Break",
@@ -109,11 +128,12 @@
         "cash"
       ],
       "displayWeek": 3,
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "flyerUrl": "assets/prizes/raffle-19-mix.svg",
-      "imageUrl": "assets/prizes/raffle-19-mix.svg"
+      "imageUrl": "assets/prizes/raffle-19-mix.svg",
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "number": 20,
@@ -128,19 +148,19 @@
         "cash"
       ],
       "displayWeek": 3,
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "flyerUrl": "assets/prizes/raffle-20-mix.svg",
-      "imageUrl": "assets/prizes/raffle-20-mix.svg"
+      "imageUrl": "assets/prizes/raffle-20-mix.svg",
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "papaya-spa-night",
       "number": 16,
       "title": "Papaya Spa Night",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=16",
@@ -151,15 +171,16 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 3
+      "displayWeek": 3,
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "fresh-face-reset",
       "number": 17,
       "title": "Fresh Face Reset",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=17",
@@ -170,15 +191,16 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 3
+      "displayWeek": 3,
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "cozy-get-ready-kit",
       "number": 18,
       "title": "Cozy Get-Ready Kit",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=18",
@@ -189,15 +211,16 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 3
+      "displayWeek": 3,
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "merry-and-bright-movie-night",
       "number": 15,
       "title": "Merry & Bright Movie Night",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=15",
@@ -208,13 +231,15 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 3
+      "displayWeek": 3,
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "cookies-beauty-sips",
       "number": 14,
       "title": "Cookies, Beauty & Sips",
-      "status": "open",
+      "status": "completed",
       "ticketPrice": 1,
       "pairPrice": null,
       "drawAt": "2026-12-11T15:30:00-06:00",
@@ -233,8 +258,7 @@
       "number": 13,
       "title": "Hot Wheels Dino Dash Bundle",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=13",
@@ -245,15 +269,16 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 2
+      "displayWeek": 2,
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "gadgets-and-goodies",
       "number": 11,
       "title": "Gadgets & Goodies",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=11",
@@ -262,15 +287,16 @@
         "cashapp",
         "venmo",
         "cash"
-      ]
+      ],
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "cozy-night-in-tv-tumbler",
       "number": 12,
       "title": "Cozy Night In · TV & Tumbler",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=12",
@@ -281,13 +307,15 @@
         "venmo",
         "cash"
       ],
-      "displayWeek": 4
+      "displayWeek": 4,
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "beauty-bundle",
       "number": 10,
       "title": "12 Days of Beauty Bundle",
-      "status": "open",
+      "status": "completed",
       "ticketPrice": 2,
       "pairPrice": null,
       "estimatedValue": 100,
@@ -342,8 +370,7 @@
       "number": 5,
       "title": "Toys & McDonald’s",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=5",
@@ -354,15 +381,16 @@
       ],
       "displayWeek": 2,
       "imageUrl": "assets/prizes/raffle-5-mix.svg",
-      "flyerUrl": "assets/prizes/raffle-5-mix.svg"
+      "flyerUrl": "assets/prizes/raffle-5-mix.svg",
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "makeup-and-camera",
       "number": 6,
       "title": "Makeup & Camera",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=6",
@@ -373,15 +401,16 @@
       ],
       "displayWeek": 3,
       "flyerUrl": "assets/prizes/raffle-6-mix.svg",
-      "imageUrl": "assets/prizes/raffle-6-mix.svg"
+      "imageUrl": "assets/prizes/raffle-6-mix.svg",
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "holiday-kitchen",
       "number": 7,
       "title": "Holiday Kitchen",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=7",
@@ -391,15 +420,16 @@
         "cash"
       ],
       "displayWeek": 4,
-      "imageUrl": "assets/prizes/holiday-kitchen-christmas.webp"
+      "imageUrl": "assets/prizes/holiday-kitchen-christmas.webp",
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "smart-home-duo",
       "number": 8,
       "title": "Smart Home Duo",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=8",
@@ -409,15 +439,16 @@
         "cash"
       ],
       "displayWeek": 2,
-      "imageUrl": "assets/prizes/smart-home-duo-christmas.webp"
+      "imageUrl": "assets/prizes/smart-home-duo-christmas.webp",
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     },
     {
       "id": "cocoa-and-smores",
       "number": 9,
       "title": "Cocoa & S’mores",
       "status": "open",
-      "ticketPrice": 3,
-      "pairPrice": 5,
+      "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=9",
@@ -428,7 +459,9 @@
       ],
       "displayWeek": 3,
       "flyerUrl": "assets/prizes/raffle-9-mix.svg",
-      "imageUrl": "assets/prizes/raffle-9-mix.svg"
+      "imageUrl": "assets/prizes/raffle-9-mix.svg",
+      "bundleQuantity": 3,
+      "bundlePrice": 5
     }
   ],
   "previews": [
@@ -482,8 +515,10 @@
   ],
   "checkoutUrl": "enter.html",
   "pricing": {
-    "mixThreeDollarRaffles": true,
-    "pairCents": 500
+    "ticketCents": 200,
+    "bundleQuantity": 3,
+    "bundleCents": 500,
+    "mixAndMatch": true
   },
   "raffleEntryGift": {
     "startsAt": "2026-12-08T00:00:00-06:00",
