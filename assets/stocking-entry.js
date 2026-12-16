@@ -129,6 +129,7 @@
     }
     if (freeEntry) {
       const requested = freeChoice.toUpperCase();
+      const drawing = catalog.freeDrawings.find(item => item.letter === requested);
       for(const {input,item} of checks) input.checked=requested==='ALL'||requested===item.letter;
 
       if (drawing && !open(drawing)) {
