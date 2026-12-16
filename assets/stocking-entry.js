@@ -43,7 +43,7 @@
   const promotion=()=>catalog?.promotion && Date.now()>=Date.parse(catalog.promotion.startsAt)&&Date.now()<Date.parse(catalog.promotion.endsAt)?catalog.promotion:null;
   function selectOptions(select,items,label){const selected=select.value;select.replaceChildren(new Option(label,''));for(const item of items)select.add(new Option(item.label,String(item.value)));select.value=selected;}
   const spreadCount=(n,q)=>{const t=Math.max(n,q);return t%15===14?t+1:t;};
-  const ticketCost=q=>1000*Math.floor(q/15)+500*Math.floor((q%15)/7)+100*((q%15)%7);
+  const ticketCost=q=>catalog?.pricing==='winter26three' ? 500*Math.floor(q/3)+200*(q%3) : 1000*Math.floor(q/15)+500*Math.floor((q%15)/7)+100*((q%15)%7);
   function selection(){return rows.filter(({raffle,input})=>open(raffle)&&Number(input.value)>0).map(({raffle,input})=>({number:raffle.number,quantity:Number(input.value)}));}
   function totals(){
     let count=0;
@@ -183,7 +183,8 @@
       const response = await fetch(API + '/api/entry-options', { cache: 'no-store' });
       if (!response.ok) throw Error();
       catalog = await response.json();
-      if(catalog.pricing!=='holiday26')throw Error();
+      if(!['holiday26','winter26three'].includes(catalog.pricing))throw Error();
+      if(!freeEntry && catalog.pricing==='winter26three')$('entry-intro').textContent='$2 each · 3 for $5. Mix and match across open paid raffles. Previously purchased tickets still count.';
       makeRows();
 
       const linkedNumber = linkOptions.get('raffle');
