@@ -64,7 +64,8 @@
     });
     weekButtons.set(week.id,button);tabList.append(button);
   });
-  root.append(tabList, make('p', {class:'prize-browser-note'}, 'Raffles are open with no end date set. Choose any week to browse featured prizes.'));
+  const options = make('details',{class:'prize-browse-options'});
+  options.append(make('summary',{},'Browse by week or see all prizes'),tabList,make('a',{href:'#all-prizes'},'See all raffles, drawings and auctions'));
   const panel = make('div', {id:'prize-week-panel',role:'tabpanel','aria-labelledby':'prize-week-'+state.week,tabindex:'0'});
   const tools = make('div', {class:'prize-tools'});
   const filters = make('div', {class:'prize-type-filters',role:'group','aria-label':'Filter prize type'});
@@ -89,12 +90,12 @@
   const emptyTitle=make('h3');const emptyCopy=make('p');
   const emptyButton=make('button',{type:'button',class:'button'},'Browse all prizes');
   emptyButton.addEventListener('click',()=>{state.week='all';state.kind='all';state.query='';search.value='';clear.hidden=true;render();});
-  empty.append(emptyTitle,emptyCopy,emptyButton);panel.append(summary,grid,empty);root.append(panel);
+  empty.append(emptyTitle,emptyCopy,emptyButton);panel.append(summary,grid,empty);root.append(panel,options);
   const detailStore=make('div',{id:'prize-detail-store'});
   let openItem=null;
   let activeView='browse';
   function dateLabel(item) {
-    if (!item.date && item.kind!=='auction') return item.id==='holiday-stock-up'?'Blue Palmer’s set excluded':'No end date set';
+    if (!item.date && item.kind!=='auction') return item.id==='holiday-stock-up'?'Blue Palmer’s set excluded':'';
     if (!item.date) return item.card.dataset.pendingDraw || (item.kind==='auction' ? 'No end date set' : 'Drawing date to be announced');
     const date=new Date(item.date);
     return new Intl.DateTimeFormat('en-US',{timeZone,weekday:'short',month:'short',day:'numeric'}).format(date)+' · '+new Intl.DateTimeFormat('en-US',{timeZone,hour:'numeric',minute:'2-digit'}).format(date)+' Central';
@@ -109,7 +110,11 @@
     const trigger=make('button',{type:'button',class:'prize-tile','data-kind':kind,'data-prize-id':card.id,'aria-label':'View '+typeLabel+': '+title,'aria-haspopup':'dialog'});
     const photo=make('span',{class:'prize-thumb','aria-hidden':'true'});
     const originalPhoto=card.querySelector('.raffle-prize-photo');
-    if(originalPhoto) photo.append(originalPhoto.cloneNode(true));
+    if(originalPhoto) {
+      const imageBox = originalPhoto.cloneNode(true);
+      imageBox.querySelectorAll('a').forEach(a=>a.replaceWith(...a.childNodes));
+      photo.append(imageBox);
+    }
     else if(card.querySelector('img')) {
       const img=card.querySelector('img').cloneNode();img.className='prize-simple-photo';img.removeAttribute('width');img.removeAttribute('height');photo.append(img);
     } else {
@@ -132,7 +137,7 @@
     const close=make('button',{type:'button',class:'prize-dialog-close','aria-label':'Close prize details'},'Close');
     toolbar.append(make('strong',{},typeLabel),close);dialog.append(toolbar,card);detailStore.append(dialog);
     const item={id:card.id,card,kind,number,title,date,week:['1','2','3','4'].includes(String(saved?.displayWeek))?String(saved.displayWeek):weekForDate(date),typeLabel,li,trigger,dialog,badge,price,dateText,action,search:normalize(title+' '+card.textContent+' '+typeLabel)};
-    dateText.textContent=dateLabel(item);
+    dateText.textContent=dateLabel(item);dateText.hidden=!dateText.textContent;
     trigger.addEventListener('click',()=>openPrize(item));
     close.addEventListener('click',()=>dialog.close());
     dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
@@ -177,7 +182,8 @@
     let count=0;
     items.forEach(item=>{const visible=(state.week==='all'||item.week===state.week)&&(state.kind==='all'||item.kind===state.kind)&&(!state.query||item.search.includes(state.query));item.li.hidden=!visible;if(visible)count++;});
     const week=weeks.find(week=>week.id===state.week);
-    summary.textContent=count+' '+(count===1?'prize':'prizes')+' · '+week.title+(state.week==='all'?'':' · '+week.subtitle)+(state.kind==='all'?'':' · '+kindLabels[state.kind])+(state.query?' · Matching “'+search.value+'”':'');
+    const noun = {raffle:'raffle',free:'free staff drawing',auction:'auction',all:'prize'}[state.kind];
+    summary.textContent=count+' '+noun+(count===1?'':'s')+(state.week==='all'?'':' · '+week.title)+(state.query?' · Search results':'');
     empty.hidden=count>0;grid.hidden=count===0;
     const noScheduled=state.week!=='all'&&state.week!=='coming'&&!items.some(item=>item.week===state.week);
     emptyTitle.textContent=noScheduled?'No drawings announced for this week yet':'No prizes match these choices';
@@ -187,7 +193,10 @@
     if(openItem && openItem!==item)openItem.dialog.close();
     activeView='browse';
     for(const [view,element] of Object.entries(views))element.hidden=view!=='browse';
-    state.week=item.week;state.kind=item.kind;state.query='';search.value='';clear.hidden=true;render();
+    if (item.li.hidden) {
+      state.week='all';state.kind=item.kind;state.query='';search.value='';clear.hidden=true;
+    }
+    render();
     openItem=item;
     if(updateHistory)history.pushState(null,'','#'+hash);
     if(!item.dialog.open)item.dialog.showModal();
@@ -232,9 +241,6 @@
     });
   }
   sourceDrawings.hidden=true;sourceRaffles.hidden=true;
-  const landing=document.querySelector('.staff-landing');
-  landing.querySelector('h1').textContent='December Raffles & Auctions';
-  landing.querySelector('p:last-child').textContent='Your holiday prizes, drawing dates, winners and events—all in one place.';
   document.documentElement.classList.add('prize-layout');
   showView('browse');render();route(decodeHash());syncStates();setInterval(syncStates,5000);
 })();
