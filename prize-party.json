@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-16",
+  "updatedAt": "2026-12-18",
   "event": {
     "id": "home-sweet-stock-up",
     "title": "Home Sweet Stock-Up",
@@ -16,6 +16,26 @@
     "number": 3
   },
   "winners": [
+    {
+      "name": "Eddie",
+      "prize": "Amazon Echo",
+      "announcedDate": "2026-12-18"
+    },
+    {
+      "name": "Haley",
+      "prize": "Shift Survival Kit",
+      "announcedDate": "2026-12-18"
+    },
+    {
+      "name": "Cooper",
+      "prize": "Hot Wheels Dino Dash Bundle",
+      "announcedDate": "2026-12-18"
+    },
+    {
+      "name": "Eva from Therapy",
+      "prize": "Cocoa & S’mores",
+      "announcedDate": "2026-12-18"
+    },
     {
       "name": "Amanda Anders",
       "prize": "Small TV · Cozy Christmas Night In",
@@ -139,7 +159,7 @@
       "number": 20,
       "id": "shift-survival-kit",
       "title": "Shift Survival Kit",
-      "status": "open",
+      "status": "completed",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=20",
       "paymentMethods": [
@@ -149,11 +169,13 @@
       ],
       "displayWeek": 3,
       "ticketPrice": 2,
-      "drawAt": null,
+      "drawAt": "2026-12-18T19:00:00-06:00",
       "flyerUrl": "assets/prizes/raffle-20-mix.svg",
       "imageUrl": "assets/prizes/raffle-20-mix.svg",
       "bundleQuantity": 3,
-      "bundlePrice": 5
+      "bundlePrice": 5,
+      "winner": "Haley",
+      "prizeDelivered": true
     },
     {
       "id": "papaya-spa-night",
@@ -257,9 +279,9 @@
       "id": "hot-wheels-dino-dash",
       "number": 13,
       "title": "Hot Wheels Dino Dash Bundle",
-      "status": "open",
+      "status": "completed",
       "ticketPrice": 2,
-      "drawAt": null,
+      "drawAt": "2026-12-18T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=13",
       "imageUrl": "assets/prizes/raffle-13-mix.svg",
@@ -271,7 +293,9 @@
       ],
       "displayWeek": 2,
       "bundleQuantity": 3,
-      "bundlePrice": 5
+      "bundlePrice": 5,
+      "winner": "Cooper",
+      "prizeDelivered": true
     },
     {
       "id": "gadgets-and-goodies",
@@ -447,9 +471,9 @@
       "id": "cocoa-and-smores",
       "number": 9,
       "title": "Cocoa & S’mores",
-      "status": "open",
+      "status": "completed",
       "ticketPrice": 2,
-      "drawAt": null,
+      "drawAt": "2026-12-18T19:00:00-06:00",
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=9",
       "paymentMethods": [
@@ -461,7 +485,9 @@
       "flyerUrl": "assets/prizes/raffle-9-mix.svg",
       "imageUrl": "assets/prizes/raffle-9-mix.svg",
       "bundleQuantity": 3,
-      "bundlePrice": 5
+      "bundlePrice": 5,
+      "winner": "Eva from Therapy",
+      "prizeDelivered": false
     }
   ],
   "previews": [
@@ -511,6 +537,33 @@
       "status": "completed",
       "winner": "Amanda Anders",
       "ticketNumber": 6
+    },
+    {
+      "number": 9,
+      "title": "Cocoa & S’mores",
+      "status": "completed",
+      "winner": "Eva from Therapy",
+      "announcedDate": "2026-12-18"
+    },
+    {
+      "number": 13,
+      "title": "Hot Wheels Dino Dash Bundle",
+      "status": "completed",
+      "winner": "Cooper",
+      "announcedDate": "2026-12-18"
+    },
+    {
+      "number": 20,
+      "title": "Shift Survival Kit",
+      "status": "completed",
+      "winner": "Haley",
+      "announcedDate": "2026-12-18"
+    },
+    {
+      "title": "Amazon Echo",
+      "status": "completed",
+      "winner": "Eddie",
+      "announcedDate": "2026-12-18"
     }
   ],
   "checkoutUrl": "enter.html",
