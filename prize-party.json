@@ -169,13 +169,14 @@
       ],
       "displayWeek": 3,
       "ticketPrice": 2,
-      "drawAt": "2026-12-18T19:00:00-06:00",
+      "drawAt": null,
       "flyerUrl": "assets/prizes/raffle-20-mix.svg",
       "imageUrl": "assets/prizes/raffle-20-mix.svg",
       "bundleQuantity": 3,
       "bundlePrice": 5,
       "winner": "Haley",
-      "prizeDelivered": true
+      "prizeDelivered": true,
+      "announcedDate": "2026-12-18"
     },
     {
       "id": "papaya-spa-night",
@@ -281,7 +282,7 @@
       "title": "Hot Wheels Dino Dash Bundle",
       "status": "completed",
       "ticketPrice": 2,
-      "drawAt": "2026-12-18T19:00:00-06:00",
+      "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=13",
       "imageUrl": "assets/prizes/raffle-13-mix.svg",
@@ -295,7 +296,8 @@
       "bundleQuantity": 3,
       "bundlePrice": 5,
       "winner": "Cooper",
-      "prizeDelivered": true
+      "prizeDelivered": true,
+      "announcedDate": "2026-12-18"
     },
     {
       "id": "gadgets-and-goodies",
@@ -473,7 +475,7 @@
       "title": "Cocoa & S’mores",
       "status": "completed",
       "ticketPrice": 2,
-      "drawAt": "2026-12-18T19:00:00-06:00",
+      "drawAt": null,
       "timeZone": "America/Chicago",
       "entryUrl": "enter.html?raffle=9",
       "paymentMethods": [
@@ -487,7 +489,8 @@
       "bundleQuantity": 3,
       "bundlePrice": 5,
       "winner": "Eva from Therapy",
-      "prizeDelivered": false
+      "prizeDelivered": false,
+      "announcedDate": "2026-12-18"
     }
   ],
   "previews": [
