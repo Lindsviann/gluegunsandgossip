@@ -18,7 +18,7 @@
   "winners": [
     {
       "name": "Eddie",
-      "prize": "Amazon Echo",
+      "prize": "Smart Home Duo · Amazon Echo (Raffle #8)",
       "announcedDate": "2026-12-18"
     },
     {
@@ -454,7 +454,7 @@
       "id": "smart-home-duo",
       "number": 8,
       "title": "Smart Home Duo",
-      "status": "open",
+      "status": "completed",
       "ticketPrice": 2,
       "drawAt": null,
       "timeZone": "America/Chicago",
@@ -467,7 +467,10 @@
       "displayWeek": 2,
       "imageUrl": "assets/prizes/smart-home-duo-christmas.webp",
       "bundleQuantity": 3,
-      "bundlePrice": 5
+      "bundlePrice": 5,
+      "winner": "Eddie",
+      "announcedDate": "2026-12-18",
+      "prizeDelivered": true
     },
     {
       "id": "cocoa-and-smores",
@@ -564,6 +567,13 @@
     },
     {
       "title": "Amazon Echo",
+      "status": "completed",
+      "winner": "Eddie",
+      "announcedDate": "2026-12-18"
+    },
+    {
+      "number": 8,
+      "title": "Smart Home Duo",
       "status": "completed",
       "winner": "Eddie",
       "announcedDate": "2026-12-18"
